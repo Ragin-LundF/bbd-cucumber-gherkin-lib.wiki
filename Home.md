@@ -4,4 +4,4 @@
 
 * [[Installation]]
 * [[Configuration and Integration|Configuration]]
-* [[Sentence Concept]]
+* [[Sentence Concept|SentenceConcept]]
