@@ -1,6 +1,7 @@
 # Welcome to the bbd-cucumber-gherkin-lib wiki!
 
-## Installation and Configuration
+## Basics
 
 * [[Installation]]
 * [[Configuration and Integration|Configuration]]
+* [[Sentence Concept]]
