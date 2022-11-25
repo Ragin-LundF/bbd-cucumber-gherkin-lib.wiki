@@ -9,4 +9,4 @@ This is very helpful for IDEs with code completion.
 | `When`   | `executing a` or `I set`  | Do something        |
 | `Then`   | `I ensure` or `I store`   | Validate something  |
 
-There are a lot of examples in the [src/test](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/src/test) directory.
+There are a lot of examples in the [src/test](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test) directory.
