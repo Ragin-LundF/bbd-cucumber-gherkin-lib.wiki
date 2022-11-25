@@ -2,5 +2,5 @@
 
 ## Installation and Configuration
 
-* [[Installation|Installation.md]]
-* [Configuration and Integration](Configuration.md)
+* [[Installation]]
+* [[Configuration and Integration|Configuration]]
