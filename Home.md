@@ -4,4 +4,9 @@
 
 * [[Installation]]
 * [[Configuration and Integration|Configuration]]
+* [[Database / Databaseless Support|DatabaseSupport]]
 * [[Sentence Concept|SentenceConcept]]
+
+## Sentences
+
+* [[Database related sentences|SentencesDatabase]]

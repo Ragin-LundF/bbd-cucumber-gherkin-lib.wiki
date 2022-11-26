@@ -24,7 +24,7 @@ Also included in the library are some extensions that make it possible to write 
 
 To learn more about JSONUnit integration and the ability to extend and write your own validators, see [docs/json_matcher.md](docs/json_matcher.md).
 
-# Steps
+# Steps Structure
 It is a best-practice to not use syntax like this:
 
 ```gherkin
