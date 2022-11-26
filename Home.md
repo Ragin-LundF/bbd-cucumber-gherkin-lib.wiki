@@ -76,4 +76,5 @@ That is, the majority of the `When` assigned records execute the calls to an API
 The `Then` sentences are for evaluation after something has been executed with `When`.
 
 * [[Wait Before Continue With Steps (Sleep)|SentencesThenWait]]
+* [[Validate Performance and Execution Time|SentencesThenValidateExecutionTime]]
 * [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]]
