@@ -10,3 +10,5 @@
 ## Sentences
 
 * [[Database related sentences|SentencesDatabase]]
+* [[Definition and comparing dates with sentences|SentencesDates]]
+
