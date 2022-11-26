@@ -1,4 +1,4 @@
-# Prepare Context and set Static Values
+# Prepare and Reset the Context and set Static Values
 
 * [Introduction](#introduction)
 * [Given](#given)
@@ -37,7 +37,7 @@ Scenario Outline: Test with static key/value added to the context in an outline 
 
 It adds the key/value pairs to the context. Please ensure, that those static values are unique to avoid overwriting them in later steps.
 
-#### Set Multiple Static Values to the Context
+### Set Multiple Static Values to the Context
 ```gherkin
 Scenario: Test with static key/value added to the context via table
     Given that the context contains the following 'key' and 'value' pairs
@@ -48,3 +48,13 @@ Scenario: Test with static key/value added to the context via table
 ```
 
 It adds the key/value pairs to the context. Please ensure, that those static values are unique to avoid overwriting them in later steps.
+
+
+## Reset the scenario context
+
+```gherkin
+Scenario: Reset the scenario context
+    Given that the stored data in the scenario context map has been reset
+```
+
+Reset the context state map and remove all custom entries.

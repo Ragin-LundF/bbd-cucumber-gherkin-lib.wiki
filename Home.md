@@ -51,4 +51,5 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 
 * [[Setting User(s) and Bearer Tokens|SentencesGivenUserToken]]
 * [[Set Base Path for Request/Result/Database Files|SentencesGivenFilePaths]]
-* [[Prepare Context and set Static Values|SentencesGivenContextPreparation]]
+* [[Prepare and Reset the Context and set Static Values|SentencesGivenContextPreparation]]
+* [[REST URL and Request Body Preparation|SentencesGivenRequestPreparation]]
