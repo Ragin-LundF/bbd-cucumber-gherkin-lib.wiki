@@ -8,7 +8,7 @@
 * [[Sentence Concept|SentenceConcept]]
 
 ## Comparison and extension with JSON-Unit
-* [JSON-Unit Matcher Support / Customize JSON-Unit Matcher|JsonUnitMatcherSupport]
+* [[JSON-Unit Matcher Support / Customize JSON-Unit Matcher|JsonUnitMatcherSupport]]
 
 ## Sentences
 
