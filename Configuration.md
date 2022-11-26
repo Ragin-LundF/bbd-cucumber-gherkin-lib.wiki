@@ -1,13 +1,13 @@
 # Configuration and Integration
 
-- [Support JUnit 5](#support-junit-5)
-- [Base Configuration](#base-configuration)
-    - [Support for database-less applications](#support-for-database-less-applications)
-    - [Base token definition](#base-token-definition)
-    - [Predefined ScenarioContext values](#predefined-scenariocontext-values)
-    - [Base URL definition](#base-url-definition)
-    - [Proxy support](#proxy-support)
-    - [Disable SSL verification](#disable-ssl-verification)
+* [Support JUnit 5](#support-junit-5)
+* [Base Configuration](#base-configuration)
+    * [Support for database-less applications](#support-for-database-less-applications)
+    * [Base token definition](#base-token-definition)
+    * [Predefined ScenarioContext values](#predefined-scenariocontext-values)
+    * [Base URL definition](#base-url-definition)
+    * [Proxy support](#proxy-support)
+    * [Disable SSL verification](#disable-ssl-verification)
 
 
 ## Support JUnit 5
@@ -117,8 +117,8 @@ it doesn't make sense to copy and maintain it in every feature.
 By defining it in the `application` file, it can be defined once and used everywhere.
 
 For an example, please have a look at:
-- Configuration: [application.yml](../src/test/resources/application.yml)
-- Test: [global_config/global_config.feature](../src/test/resources/features/global_config/global_config.feature)
+* Configuration: [application.yml](../src/test/resources/application.yml)
+* Test: [global_config/global_config.feature](../src/test/resources/features/global_config/global_config.feature)
 
 
 ### Base URL definition
