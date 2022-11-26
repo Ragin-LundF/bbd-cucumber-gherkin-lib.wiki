@@ -1,7 +1,7 @@
 # Database support
 
-- [Introduction](#introduction)
-- [Troubleshooting](#troubleshooting)
+* [Introduction](#introduction)
+* [Troubleshooting](#troubleshooting)
 
 
 # Introduction
@@ -9,8 +9,8 @@
 To enable end-to-end testing from the REST API to the database, the library supports various functionalities for database operations.
 
 For example:
-- Execution of Liquibase scripts.
-- Validation of SQL select results
+* Execution of Liquibase scripts.
+* Validation of SQL select results
 
 
 Before every Scenario the library looks for a `database/reset_database.xml` file (`$projectDir/src/test/resources/database/reset_database.xml`).
