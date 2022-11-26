@@ -61,6 +61,7 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 That is, the majority of the `When` assigned records execute the calls to an API that were passed by `Given` records.
 
 * [[Sentences for Calling REST Requests|SentencesWhenExecuteRestCall]]
+  * [[Polling|SentencesPolling]]
 
 ### Then Sentences
 
