@@ -9,10 +9,10 @@
 
 Sets an internal `base file path` for all files in the `Scenario` or `Background`.
 It is used for:
-- Request files
-- Response files (for compare)
-- Database query files (`.sql`)
-- Database CSV result files (`.csv`)
+* Request files
+* Response files (for compare)
+* Database query files (`.sql`)
+* Database CSV result files (`.csv`)
 
 
 # Given

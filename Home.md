@@ -5,7 +5,7 @@
 Here the possibilities for the configuration of the Cucumber BDD library are described.
 This includes things like:
 
-1.  Default token configuration
+1. Default token configuration
 2. HTTP base path setup
 3. Proxy support
 4. SSL verification
@@ -43,7 +43,7 @@ This can be achieved using annotations or sentences.
 
 ### Given Sentences
 
-Given sentences are intended to "take something for granted", i.e. to make preparations so that the actual test can be performed successfully afterwards.
+`Given` sentences are intended to "take something for granted", i.e. to make preparations so that the actual test can be performed successfully afterwards.
 
 As a rule, they are always the first step.
 
@@ -53,3 +53,16 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 * [[Set Base Path for Request/Result/Database Files|SentencesGivenFilePaths]]
 * [[Prepare and Reset the Context and set Static Values|SentencesGivenContextPreparation]]
 * [[REST URL and Request Body Preparation|SentencesGivenRequestPreparation]]
+
+### When Sentences
+
+`When` sentences are primarily intended to perform something.
+That is, the majority of the `When` assigned records execute the calls to an API that were passed by `Given` records.
+
+However, there are also some sentences that are defined here as `When`, but could theoretically also be assigned to `Given`.
+These include all sentences beginning with `I set`.
+
+Such sentences usually manipulate the validations prepared by `Given` and are thus rather executive in nature, which is why they are listed here.
+In the end, however, it is rather a matter of taste which prefix one uses for them.
+
+* [[Header Manipulation|SentencesWhenHeaderManipulation]]
