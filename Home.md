@@ -36,6 +36,17 @@ This can be achieved using annotations or sentences.
 
 ## Sentences
 
+### Common
+
 * [[Database Related Sentences|SentencesDatabase]]
 * [[Definition and Comparing Dates with Sentences|SentencesDates]]
 
+### Given Sentences
+
+Given sentences are intended to "take something for granted", i.e. to make preparations so that the actual test can be performed successfully afterwards.
+
+As a rule, they are always the first step.
+
+The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
+
+* [[Setting User(s) and Bearer Tokens|SentencesGivenUserToken]]
