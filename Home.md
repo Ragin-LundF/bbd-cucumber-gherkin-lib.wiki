@@ -36,6 +36,13 @@ This can be achieved using annotations or sentences.
 
 ## Sentences
 
+Some short hints before we start with the details:
+
+* If a path contains a template placeholder with `${}` like `${elementFromContext}` the library tries to replace this with `elementFromContext` in the context, if it exists.
+
+* Files can be added as relative path to a previously given base path or with an "absolute" path with the prefix `absolutePath:`. In the last case the system is using the base classpath as root.
+
+
 ### Common
 
 * [[Database Related Sentences|SentencesDatabase]]
@@ -60,6 +67,7 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 `When` sentences are primarily intended to perform something.
 That is, the majority of the `When` assigned records execute the calls to an API that were passed by `Given` records.
 
+
 * [[Sentences for Calling REST Requests|SentencesWhenExecuteRestCall]]
   * [[Polling|SentencesPolling]]
 
@@ -67,4 +75,5 @@ That is, the majority of the `When` assigned records execute the calls to an API
 
 The `Then` sentences are for evaluation after something has been executed with `When`.
 
+* [[Wait Before Continue With Steps (Sleep)|SentencesThenWait]]
 * [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]]

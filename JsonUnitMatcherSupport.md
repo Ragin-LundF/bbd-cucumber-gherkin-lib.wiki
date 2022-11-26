@@ -8,10 +8,12 @@
 
 ## JSON-Unit
 The library contains already some matchers:
+
 * `${json-unit.matches:isValidDate}` which checks, if the date can be a valid date by parsing it into date formats
 * `${json-unit.matches:isValidUUID}` which checks, if the string is a valid UUID
+* `${json-unit.matches:isDateOfContext}<var>` which checks, if the date is equal to a previous stored in context
 * `${json-unit.matches:isEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext.
-  The context has to be set before with the [I store the string of the field "<field>" in the context "<context-id>" for later usage](../README.md#read-from-response-and-set-it-to-a-feature-context) sentence.
+  The context has to be set before with the [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]] sentence.
 
 There are more details about how to extend it at the [Extension of JSON Unit Matcher](#extension-of-json-unit-matcher) section.
 
@@ -46,7 +48,7 @@ It is possible to extend the JSON matchers by creating a new matcher and extendi
 After they are created, you have to add them to the `@ContextConfiguration` classes definition.
 See [CreateContextHooks.java](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/java/com/ragin/bdd/cucumbertests/hooks/CreateContextHooks.java) for an example how the configuration should look like.
 
-There are also some examples of custom matchers at [src/test/java/com/ragin/bdd/cucumbertests/hooks](../src/test/java/com/ragin/bdd/cucumbertests/hooks)
+There are also some examples of custom matchers at [src/test/java/com/ragin/bdd/cucumbertests/hooks](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/java/com/ragin/bdd/cucumbertests/hooks)
 
 ### Simple matcher
 A simple matcher to validate the current object as it is, can look like this:
