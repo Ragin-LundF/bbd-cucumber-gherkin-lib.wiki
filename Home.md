@@ -50,3 +50,4 @@ As a rule, they are always the first step.
 The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 
 * [[Setting User(s) and Bearer Tokens|SentencesGivenUserToken]]
+* [[Set path base directory for request/result/database files|SentencesGivenFilePaths]]
