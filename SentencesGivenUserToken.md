@@ -13,8 +13,8 @@ With the following sentence it is possible to define multiple users:
 Feature: User features
   Background:
     Given that the following users and tokens are existing
-    | john_doe    | my_auth_token_for_john_doe    |
-    | johana_doe  | my_auth_token_for_johana_doen |
+    | john_doe    | my_auth_token_for_john_doe   |
+    | johana_doe  | my_auth_token_for_johana_doe |
 ```
 
 Now every scenario in this feature can use the user with:

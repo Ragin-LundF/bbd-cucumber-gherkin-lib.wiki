@@ -1,6 +1,6 @@
 # JSON-Unit Matcher support
 
-*[JSON-Unit](#json-unit)
+* [JSON-Unit](#json-unit)
 * [Extension of JSON-Unit Matcher](#extension-of-json-unit-matcher)
     * [Simple matcher](#simple-matcher)
     * [Matcher with parameter](#matcher-with-parameter)

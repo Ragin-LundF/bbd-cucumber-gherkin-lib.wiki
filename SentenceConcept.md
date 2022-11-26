@@ -22,7 +22,7 @@ Also included in the library are some extensions that make it possible to write 
 - UUID validator
 - ...
 
-To learn more about JSONUnit integration and the ability to extend and write your own validators, see [docs/json_matcher.md](docs/json_matcher.md).
+To learn more about JSONUnit integration and the ability to extend and write your own validators, see [[JSON-Unit Matcher Support / Customize JSON-Unit Matcher|JsonUnitMatcherSupport]].
 
 # Steps Structure
 It is a best-practice to not use syntax like this:
@@ -35,7 +35,7 @@ Scenario:
 ```
 
 For that `Gherkin` offers `Steps` like `And` to make the definition more readable. In general every sentence can be reused with another `Step`.
-It is recommended to follow the basic definition like described under [Basic concept](#basic-concept).
+It is recommended to follow the basic definition like described under [Sentence Concept](#sentence-concept).
 
 This transforms the upper example to:
 

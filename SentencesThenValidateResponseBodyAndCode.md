@@ -9,7 +9,7 @@
     * [Validate Only Special Fields of the Response Body](#validate-only-special-fields-of-the-response-body)
       * [Validation of One Field](#validation-of-one-field)
       * [Validation of Multiple Fields](#validation-of-multiple-fields)
-    * [Examples](#examples)
+* [Examples](#examples)
 
 # Then
 ## Validate HTTP response code
@@ -115,5 +115,5 @@ In this case, the fields that should be compared can be given as a data table ma
 The first column is the field name, the second the expected value.
 
 
-## Examples
+# Examples
 Find examples for this feature under: [src/test/resources/features/body_validation/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/body_validation/).
