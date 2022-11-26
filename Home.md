@@ -52,6 +52,7 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 * [[Setting User(s) and Bearer Tokens|SentencesGivenUserToken]]
 * [[Set Base Path for Request/Result/Database Files|SentencesGivenFilePaths]]
 * [[Prepare and Reset the Context and set Static Values|SentencesGivenContextPreparation]]
+* [[Header Manipulation|SentencesGivenHeaderManipulation]]
 * [[REST URL and Request Body Preparation|SentencesGivenRequestPreparation]]
 
 ### When Sentences
@@ -59,10 +60,4 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 `When` sentences are primarily intended to perform something.
 That is, the majority of the `When` assigned records execute the calls to an API that were passed by `Given` records.
 
-However, there are also some sentences that are defined here as `When`, but could theoretically also be assigned to `Given`.
-These include all sentences beginning with `I set`.
 
-Such sentences usually manipulate the validations prepared by `Given` and are thus rather executive in nature, which is why they are listed here.
-In the end, however, it is rather a matter of taste which prefix one uses for them.
-
-* [[Header Manipulation|SentencesWhenHeaderManipulation]]

@@ -1,10 +1,11 @@
 # Header Manipulation
 
-* [When](#when)
+* [Given](#given)
     * [Simple Manipulation](#simple-manipulation)
     * [Prefix for Header Manipulation](#prefix-for-header-manipulation)
 
-# When
+
+# Given
 The paths that are used here can be shortened by set a base URL path with [[Set Base Path for URLs|SentencesGivenRequestPreparation#set-base-path-for-urls]] with a `Given` step before.
 
 ## Simple Manipulation
@@ -26,3 +27,4 @@ This sets the header `X-My-Custom-Header` to the value of `ABC_DEF` with the pre
 The prefix and the value can be also a variable name from the context.
 
 Please have a look to the examples at: [src/test/resources/features/header/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/header/)
+
