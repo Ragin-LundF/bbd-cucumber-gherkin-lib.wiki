@@ -1,10 +1,11 @@
-# Set path base directory for request/result/database files
+# Set Base Path for Request/Result/Database Files
 
+* [Introduction](#introduction)
 * [Given](#given)
     * [Set Base Path for Shorter File Definition](#set-base-path-for-shorter-file-definition)
 
-# Given
-## Set Base Path for Shorter File Definition
+
+# Introduction
 
 Sets an internal `base file path` for all files in the `Scenario` or `Background`.
 It is used for:
@@ -13,6 +14,9 @@ It is used for:
 - Database query files (`.sql`)
 - Database CSV result files (`.csv`)
 
+
+# Given
+## Set Base Path for Shorter File Definition
 
 ```gherkin
 Background:
