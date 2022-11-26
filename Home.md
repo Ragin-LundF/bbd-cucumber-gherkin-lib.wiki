@@ -5,11 +5,11 @@
 Here the possibilities for the configuration of the Cucumber BDD library are described.
 This includes things like:
 
-- Default token configuration
-- HTTP base path setup
-- Proxy support
-- SSL verification
-- Database-less configuration
+1.  Default token configuration
+2. HTTP base path setup
+3. Proxy support
+4. SSL verification
+5. Database-less configuration
 
 * [[Installation]]
 * [[Configuration and Integration|Configuration]]
@@ -26,9 +26,9 @@ In addition, there is the possibility to use matchers to simplify complex or rep
 
 Partly there is a requirement to be more flexible with JSON responses, such as:
 
-- Ignore additional fields in the response
-- Ignore sorting of arrays
-- Ignore additional array elements
+1. Ignore additional fields in the response
+2. Ignore sorting of arrays
+3. Ignore additional array elements
 
 This can be achieved using annotations or sentences.
 
