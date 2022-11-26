@@ -60,4 +60,10 @@ The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
 `When` sentences are primarily intended to perform something.
 That is, the majority of the `When` assigned records execute the calls to an API that were passed by `Given` records.
 
+* [[Sentences for Calling REST Requests|SentencesWhenExecuteRestCall]]
 
+### Then Sentences
+
+The `Then` sentences are for evaluation after something has been executed with `When`.
+
+* [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]]
