@@ -9,6 +9,7 @@
 
 ## Comparison and extension with JSON-Unit
 * [[JSON-Unit Matcher Support / Customize JSON-Unit Matcher|JsonUnitMatcherSupport]]
+* [[JSON-Unit Configuration to Ignore Elements/Array/Order|JsonValidationConfiguration]]
 
 ## Sentences
 
