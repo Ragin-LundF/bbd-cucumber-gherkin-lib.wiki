@@ -11,6 +11,7 @@ The library contains already some matchers:
 
 * `${json-unit.matches:isValidDate}` which checks, if the date can be a valid date by parsing it into date formats
 * `${json-unit.matches:isValidUUID}` which checks, if the string is a valid UUID
+* `${json-unit.matches:isValidIBAN}` which checks, if the string is a valid IBAN
 * `${json-unit.matches:isDateOfContext}<var>` which checks, if the date is equal to a previous stored in context
 * `${json-unit.matches:isEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext.
   The context has to be set before with the [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]] sentence.
