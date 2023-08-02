@@ -21,7 +21,7 @@ See [src/test/resources/features/flexible_json/](https://github.com/Ragin-LundF/
 ## Configure the JSON compare to ignore the order of arrays
 ```gherkin
 Scenario:
-  Given that the response JSON can contain arrays in a different order
+  Given that the response JSON can contain arrays in different order
 ```
 
 _It is also possible to use the `@bdd_lib_json_ignore_array_order` annotation on `Feature` or `Scenario` level._
