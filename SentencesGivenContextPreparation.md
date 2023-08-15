@@ -58,3 +58,32 @@ Scenario: Reset the scenario context
 ```
 
 Reset the context state map and remove all custom entries.
+
+
+## Reset the currrent request body
+
+```gherkin
+Scenario: Reset the current request body
+    Given that the request body in the scenario context map has been reset
+```
+
+Reset the current request body from the context.
+This is useful when a scenario contains multiple executions like this:
+
+```gherkin
+Scenario: Example of multiple executions and reset
+  Given that the body of the request is
+  """
+      {
+        "example": "Test"
+      }
+      """
+  When executing an authorized POST call to "/api/v1/myendpoint" with previously given body
+  Then I ensure that the status code of the response is 201
+  And I store the string of the field "resourceId" in the context "RESOURCE_ID" for later usage
+  Given that the request body in the scenario context map has been reset
+  
+  When executing an authorized GET call to "/api/v1/myendpoint/${RESOURCE_ID}"
+  Then I ensure that the status code of the response is 200
+```
+
