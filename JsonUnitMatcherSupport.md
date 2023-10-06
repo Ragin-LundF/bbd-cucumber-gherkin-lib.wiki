@@ -13,7 +13,8 @@ The library contains already some matchers:
 * `${json-unit.matches:isValidUUID}` which checks, if the string is a valid UUID
 * `${json-unit.matches:isValidIBAN}` which checks, if the string is a valid IBAN
 * `${json-unit.matches:isDateOfContext}<var>` which checks, if the date is equal to a previous stored in context
-* `${json-unit.matches:isEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext.
+* `${json-unit.matches:isEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext and the result should be equal.
+* `${json-unit.matches:isNotEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext and the result should be not equal.
   The context has to be set before with the [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]] sentence.
 
 There are more details about how to extend it at the [Extension of JSON Unit Matcher](#extension-of-json-unit-matcher) section.
