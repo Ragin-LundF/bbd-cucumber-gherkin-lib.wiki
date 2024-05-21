@@ -9,6 +9,7 @@
 ## JSON-Unit
 The library contains already some matchers:
 
+* `${json-unit.matches:isNotEqualTo}another string` which checks, if the followed string after the closing bracket is not present
 * `${json-unit.matches:isValidDate}` which checks, if the date can be a valid date by parsing it into date formats
 * `${json-unit.matches:isValidUUID}` which checks, if the string is a valid UUID
 * `${json-unit.matches:isValidIBAN}` which checks, if the string is a valid IBAN
@@ -16,6 +17,8 @@ The library contains already some matchers:
 * `${json-unit.matches:isEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext and the result should be equal.
 * `${json-unit.matches:isNotEqualToScenarioContext}create_id` which compares the content of the actual JSON to a variable in the ScenarioContext and the result should be not equal.
   The context has to be set before with the [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]] sentence.
+
+Examples can be found under See [src/test/resources/features/body_validation/field_compare.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/blob/main/src/test/resources/features/body_validation/field_compare.feature)
 
 There are more details about how to extend it at the [Extension of JSON Unit Matcher](#extension-of-json-unit-matcher) section.
 
