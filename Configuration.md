@@ -7,6 +7,7 @@
     * [Predefined ScenarioContext values](#predefined-scenariocontext-values)
     * [Base URL definition](#base-url-definition)
     * [Proxy support](#proxy-support)
+      * [Sentence to set a proxy for the communication at "runtime"](#sentence-to-set-a-proxy-for-the-communication-at-runtime)
     * [Disable SSL verification](#disable-ssl-verification)
 
 
@@ -170,6 +171,24 @@ The host can be an IP or a domain. The port must be higher than 0.
 If a condition is not met, the proxy is not set.
 
 _Default is deactivated._
+
+#### Sentence to set a proxy for the communication at "runtime"
+
+```gherkin
+Given that a proxy with host "<string>" and port "<string>" is configured
+```
+Both the host and the port can either be the host/proxy or a variable from the `ScenarioStateContext`.
+
+This helps, for example, to set proxies started via test containers (e.g. Burp Scanner or Mock Server) during the test.
+This way it is not necessary to assign a fixed port to the proxy.
+This can then be written in another sentence or after starting a proxy container in the `ScenarioContext`.
+
+Alternatively, the proxy can also be written directly to the `ScenarioStateContext`:
+
+```kotlin
+ScenarioStateContext.current().dynamicProxyHost = "localhost"
+ScenarioStateContext.current().dynamicProxyPort = "8808"
+```
 
 ### Disable SSL verification
 Along with proxy support, it may be necessary to disable SSL validation as well.
