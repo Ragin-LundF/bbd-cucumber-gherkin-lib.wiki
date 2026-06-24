@@ -66,4 +66,4 @@ In the last `Then` step, `"PARENT_ID"` (without `${}`) is a context key — the 
 
 > **Anti-pattern warning:** Sharing state between steps via `ScenarioContext` creates coupling — the step reading the value cannot run independently without the step that wrote it. The Cucumber team documents this as an [Anti-Pattern](https://cucumber.io/docs/guides/anti-patterns/). Use it deliberately, primarily in multi-step end-to-end flows where the cross-step dependency is intentional.
 
-For setting static (non-response) values in context, see [[Given — Context|Steps-Given-Context]].
+For setting static (non-response) values in context, see [Given — Context](Steps-Given-Context).

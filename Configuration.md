@@ -300,4 +300,4 @@ cucumberTest:
 
 The default value is `false` (connection is not closed).
 
-For database step sentences, see [[Common — Database|Steps-Common-Database]].
+For database step sentences, see [Common — Database](Steps-Common-Database).

@@ -122,6 +122,6 @@ Scenario: Verify both start and end dates
     | endDate   | ${json-unit.matches:isDateOfContext}EXPECTED_END   |
 ```
 
-For validating that a field simply contains *any* valid date (without comparing to a specific value), use `${json-unit.matches:isValidDate}` — see [[JSON-Unit#built-in-matchers]].
+For validating that a field simply contains *any* valid date (without comparing to a specific value), use `${json-unit.matches:isValidDate}` — see [JSON-Unit](JSON-Unit#built-in-matchers).
 
 Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/date_operations/date_operations.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/date_operations/date_operations.feature)

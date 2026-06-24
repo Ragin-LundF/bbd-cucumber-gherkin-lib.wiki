@@ -146,4 +146,4 @@ Feature: API security
 ```
 
 The token must be configured in `application.yaml` under `cucumberTest.authorization.bearerToken.noscope`.
-See [[Configuration#base-token-definition]] for setup.
+See [Configuration](Configuration#base-token-definition) for setup.

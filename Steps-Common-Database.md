@@ -5,7 +5,7 @@
 * [Given — SQL Statement Execution](#given--sql-statement-execution)
 * [Then — Database Data Comparison](#then--database-data-comparison)
 
-See [[Configuration#database-support]] for setup, database-less mode, and troubleshooting.
+See [Configuration](Configuration#database-support) for setup, database-less mode, and troubleshooting.
 
 
 ---
@@ -21,7 +21,7 @@ The library supports end-to-end testing from REST API down to the database:
 **Automatic reset:** Before every scenario, the library checks for `bdd-cucumber-gherkin-lib/src/test/resources/database/reset_database.xml`.
 If present, this Liquibase changelog is executed automatically — useful for truncating tables and re-inserting fixtures to guarantee a clean state.
 
-Database support is active by default. Disable it with `cucumberTest.databaseless=true`. See [[Configuration#database-support]].
+Database support is active by default. Disable it with `cucumberTest.databaseless=true`. See [Configuration](Configuration#database-support).
 
 
 ---

@@ -9,7 +9,7 @@ These steps write fixed values into `ScenarioContext` before the test runs.
 Once stored, any step that accepts a string argument checks the context first —
 if the string matches a key, the stored value is substituted automatically.
 
-See [[Concepts]] for a full explanation of how context substitution works.
+See [Concepts](Concepts) for a full explanation of how context substitution works.
 
 
 ---

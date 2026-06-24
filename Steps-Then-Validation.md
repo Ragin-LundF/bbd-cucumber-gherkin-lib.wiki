@@ -54,7 +54,7 @@ Then I ensure that the body of the response is equal to the file {string}
 ```
 
 Compares the full response body against the contents of the given JSON file.
-The file path respects the base file path set with [[Set Base Path for Files|Steps-Given#set-base-path-for-files]].
+The file path respects the base file path set with [Set Base Path for Files](Steps-Given#set-base-path-for-files).
 
 JSON files can use [JSON-Unit](https://github.com/lukas-krecan/JsonUnit) placeholders to validate dynamic fields:
 
@@ -83,7 +83,7 @@ Feature: Users API
     And I ensure that the body of the response is equal to the file "expected/created_user.json"
 ```
 
-See [[JSON-Unit]] for all available matchers including UUID, date, IBAN, and custom matchers.
+See [JSON-Unit](JSON-Unit) for all available matchers including UUID, date, IBAN, and custom matchers.
 
 
 ---
@@ -241,7 +241,7 @@ Scenario: Deleted user has no token and non-zero ID
 > `"@bdd_lib_not someValue"` — not `"@bdd_lib_notsomeValue"`.
 > Using `!` as a negation prefix is not supported, as `!` can be a valid field value.
 
-> **JSON-Unit matchers:** Only unparameterized matchers (e.g. `${json-unit.matches:isValidUUID}`) can be used with single-field validation. Parameterized matchers require full-body comparison. See [[JSON-Unit]].
+> **JSON-Unit matchers:** Only unparameterized matchers (e.g. `${json-unit.matches:isValidUUID}`) can be used with single-field validation. Parameterized matchers require full-body comparison. See [JSON-Unit](JSON-Unit).
 
 
 ---

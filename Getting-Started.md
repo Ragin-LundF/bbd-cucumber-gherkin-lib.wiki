@@ -4,7 +4,7 @@ This guide takes you from zero to a passing BDD test against a Spring Boot appli
 
 ## 1. Add the dependency
 
-See [[Installation]] for all options (BOM, Kotlin DSL, etc.).
+See [Installation](Installation) for all options (BOM, Kotlin DSL, etc.).
 
 **Maven:**
 ```xml
@@ -68,7 +68,7 @@ cucumberTest:
   databaseless: true
 ```
 
-See [[Configuration]] for all available options (proxy, SSL, predefined context values, etc.).
+See [Configuration](Configuration) for all available options (proxy, SSL, predefined context values, etc.).
 
 ## 4. Write your first feature
 
@@ -122,7 +122,7 @@ Feature: Hello API — file-based response validation
     Then I ensure that the response code is 200 and the body is equal to the file "expected/response.json"
 ```
 
-The `${json-unit.matches:isValidUUID}` and `${json-unit.matches:isValidDate}` placeholders validate dynamic fields without requiring exact values. See [[JSON-Unit]] for all available matchers.
+The `${json-unit.matches:isValidUUID}` and `${json-unit.matches:isValidDate}` placeholders validate dynamic fields without requiring exact values. See [JSON-Unit](JSON-Unit) for all available matchers.
 
 ## 6. Typical full scenario: create then fetch
 
@@ -151,9 +151,9 @@ Feature: Resource lifecycle
 
 | Topic | Page |
 |-------|------|
-| Every available step | [[All Steps — Quick Reference|Steps-Reference]] |
-| Dynamic date generation | [[Common — Dates|Steps-Common-Dates]] |
-| Poll until a condition is met | [[When — Polling|Steps-When-Polling]] |
-| Custom JSON matchers | [[JSON-Unit]] |
-| Proxy and SSL configuration | [[Configuration]] |
-| Database (Liquibase, SQL, CSV) | [[Common — Database|Steps-Common-Database]] |
+| Every available step | [All Steps — Quick Reference](Steps-Reference) |
+| Dynamic date generation | [Common — Dates](Steps-Common-Dates) |
+| Poll until a condition is met | [When — Polling](Steps-When-Polling) |
+| Custom JSON matchers | [JSON-Unit](JSON-Unit) |
+| Proxy and SSL configuration | [Configuration](Configuration) |
+| Database (Liquibase, SQL, CSV) | [Common — Database](Steps-Common-Database) |

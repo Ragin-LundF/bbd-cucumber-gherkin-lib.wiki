@@ -15,7 +15,7 @@ Then I wait for {int} ms
 Pauses execution for the given number of milliseconds before continuing to the next step.
 
 Use this when the backend processes something asynchronously and there is no polling endpoint available.
-Prefer [[When — Polling|Steps-When-Polling]] over a fixed wait whenever the endpoint provides an observable completion signal — polling is faster and more robust than sleeping for a worst-case fixed time.
+Prefer [When — Polling](Steps-When-Polling) over a fixed wait whenever the endpoint provides an observable completion signal — polling is faster and more robust than sleeping for a worst-case fixed time.
 
 ```gherkin
 Scenario: Trigger async processing and verify the side effect

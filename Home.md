@@ -3,7 +3,7 @@
 A Cucumber/Gherkin library for Spring that ships ready-to-use BDD step definitions for REST API and database testing.
 Add the dependency, configure a Spring test context, and write `.feature` files — no step implementation boilerplate required.
 
-**New here?** Start with [[Getting Started|Getting-Started]].
+**New here?** Start with [Getting Started](Getting-Started).
 
 ---
 
@@ -11,29 +11,29 @@ Add the dependency, configure a Spring test context, and write `.feature` files 
 
 | Page | What it covers |
 |------|----------------|
-| [[Getting Started|Getting-Started]] | Full working example from dependency to first passing test |
-| [[Installation]] | Maven, Gradle (Groovy and Kotlin DSL), BOM |
-| [[Configuration]] | Spring setup, bearer tokens, proxy, SSL, database support |
-| [[Concepts]] | Given/When/Then conventions, ScenarioContext, file paths, And/But keywords |
+| [Getting Started](Getting-Started) | Full working example from dependency to first passing test |
+| [Installation](Installation) | Maven, Gradle (Groovy and Kotlin DSL), BOM |
+| [Configuration](Configuration) | Spring setup, bearer tokens, proxy, SSL, database support |
+| [Concepts](Concepts) | Given/When/Then conventions, ScenarioContext, file paths, And/But keywords |
 
 ## Step Reference
 
 | Page | What it covers |
 |------|----------------|
-| [[All Steps — Quick Reference|Steps-Reference]] | Every step signature in one table |
-| [[Given — Authentication|Steps-Given-Authentication]] | Define users, set Bearer tokens |
-| [[Given — Request Setup|Steps-Given]] | Base paths, file paths, headers, URL, request body |
-| [[Given — Context|Steps-Given-Context]] | Store static values, reset context |
-| [[When — REST Calls|Steps-When]] | Execute GET/POST/PUT/PATCH/DELETE requests |
-| [[When — Polling|Steps-When-Polling]] | Poll an endpoint until a condition is met |
-| [[Then — Validation|Steps-Then-Validation]] | Assert status code, response body, headers |
-| [[Then — Context|Steps-Then-Context]] | Store response fields for later steps |
-| [[Then — Timing|Steps-Then-Time]] | Wait for async processing, assert execution time |
-| [[Common — Dates|Steps-Common-Dates]] | Generate dynamic past/future dates |
-| [[Common — Database|Steps-Common-Database]] | Liquibase scripts, SQL execution, CSV result comparison |
+| [All Steps — Quick Reference](Steps-Reference) | Every step signature in one table |
+| [Given — Authentication](Steps-Given-Authentication) | Define users, set Bearer tokens |
+| [Given — Request Setup](Steps-Given) | Base paths, file paths, headers, URL, request body |
+| [Given — Context](Steps-Given-Context) | Store static values, reset context |
+| [When — REST Calls](Steps-When) | Execute GET/POST/PUT/PATCH/DELETE requests |
+| [When — Polling](Steps-When-Polling) | Poll an endpoint until a condition is met |
+| [Then — Validation](Steps-Then-Validation) | Assert status code, response body, headers |
+| [Then — Context](Steps-Then-Context) | Store response fields for later steps |
+| [Then — Timing](Steps-Then-Time) | Wait for async processing, assert execution time |
+| [Common — Dates](Steps-Common-Dates) | Generate dynamic past/future dates |
+| [Common — Database](Steps-Common-Database) | Liquibase scripts, SQL execution, CSV result comparison |
 
 ## JSON Validation
 
 | Page | What it covers |
 |------|----------------|
-| [[JSON-Unit]] | Built-in matchers, custom matchers, flexible comparison (ignore fields/order/extra elements) |
+| [JSON-Unit](JSON-Unit) | Built-in matchers, custom matchers, flexible comparison (ignore fields/order/extra elements) |

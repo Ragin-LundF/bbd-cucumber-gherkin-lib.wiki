@@ -10,7 +10,7 @@
 * [Form-data POST](#form-data-post)
 * [Polling](#polling)
 
-URL paths can be shortened by setting a base path with [[Given — Request Setup|Steps-Given#set-base-path-for-urls]] before the `When` step.
+URL paths can be shortened by setting a base path with [Given — Request Setup](Steps-Given#set-base-path-for-urls) before the `When` step.
 
 
 ## HTTP Methods
@@ -37,8 +37,8 @@ Executes a request using a URI and body that were both set in preceding `Given` 
 The `authorized` variant sends a `Bearer` token in the `Authorization` header; the plain variant does not.
 
 **Requires:**
-- [[Set a URI Path for Later Execution|Steps-Given#set-a-uri-path-for-later-execution]]
-- [[Set a Body from JSON File for Later Execution|Steps-Given#set-a-body-from-json-file-for-later-execution]] or [[Set a Body Directly for Later Execution|Steps-Given#set-a-body-directly-for-later-execution]]
+- [Set a URI Path for Later Execution](Steps-Given#set-a-uri-path-for-later-execution)
+- [Set a Body from JSON File for Later Execution](Steps-Given#set-a-body-from-json-file-for-later-execution) or [Set a Body Directly for Later Execution](Steps-Given#set-a-body-directly-for-later-execution)
 
 ```gherkin
 Scenario: Create a user (authorized)
@@ -71,9 +71,9 @@ When executing an authorized {httpMethod} call to {string} with previously given
 Calls the URL given directly in the sentence, using a body set in a preceding `Given` step.
 Simpler than the previous variant when no URI manipulation is needed.
 
-The token used depends on [[Define That a Token Without Scopes Should Be Used|Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used]].
+The token used depends on [Define That a Token Without Scopes Should Be Used](Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used).
 
-**Requires:** [[Set a Body from JSON File for Later Execution|Steps-Given#set-a-body-from-json-file-for-later-execution]] or [[Set a Body Directly for Later Execution|Steps-Given#set-a-body-directly-for-later-execution]]
+**Requires:** [Set a Body from JSON File for Later Execution](Steps-Given#set-a-body-from-json-file-for-later-execution) or [Set a Body Directly for Later Execution](Steps-Given#set-a-body-directly-for-later-execution)
 
 ```gherkin
 Scenario: Update a user
@@ -105,7 +105,7 @@ When executing an authorized {httpMethod} call to {string} with the body from fi
 ```
 
 Reads the request body from the given file and calls the URL given inline in the sentence.
-The file path respects the base file path set with [[Set Base Path for Files|Steps-Given#set-base-path-for-files]].
+The file path respects the base file path set with [Set Base Path for Files](Steps-Given#set-base-path-for-files).
 
 ```gherkin
 Scenario: Create a user from file (authorized)
@@ -133,7 +133,7 @@ When executing an authorized {httpMethod} call with previously given URI
 Calls the URI set by `Given that the API path is {string}`, without a request body.
 Useful for `GET` and `DELETE` where URI manipulation (e.g. dynamic elements) is needed before execution.
 
-**Requires:** [[Set a URI Path for Later Execution|Steps-Given#set-a-uri-path-for-later-execution]]
+**Requires:** [Set a URI Path for Later Execution](Steps-Given#set-a-uri-path-for-later-execution)
 
 ```gherkin
 Scenario: Delete a resource
@@ -160,7 +160,7 @@ When executing an authorized {httpMethod} call to {string}
 The simplest form — URL inline, no body, no prior setup required.
 The `authorized` variant sends a `Bearer` token; the plain variant does not.
 
-The token used depends on [[Define That a Token Without Scopes Should Be Used|Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used]].
+The token used depends on [Define That a Token Without Scopes Should Be Used](Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used).
 
 ```gherkin
 Scenario: Fetch a list of users
@@ -227,9 +227,9 @@ When executing an authorized {httpMethod} call with previously given API path an
 
 The `URI Values` column is first looked up in `ScenarioContext`. If a matching key is found, the stored value is used; otherwise the literal table value is used.
 
-**Requires (body variant):** [[Set a URI Path for Later Execution|Steps-Given#set-a-uri-path-for-later-execution]] and [[Set a Body from JSON File for Later Execution|Steps-Given#set-a-body-from-json-file-for-later-execution]]
+**Requires (body variant):** [Set a URI Path for Later Execution](Steps-Given#set-a-uri-path-for-later-execution) and [Set a Body from JSON File for Later Execution](Steps-Given#set-a-body-from-json-file-for-later-execution)
 
-**Requires (no-body variant):** [[Set a URI Path for Later Execution|Steps-Given#set-a-uri-path-for-later-execution]]
+**Requires (no-body variant):** [Set a URI Path for Later Execution](Steps-Given#set-a-uri-path-for-later-execution)
 
 ```gherkin
 Scenario: Update a sub-resource (body from file + dynamic URI)
@@ -251,7 +251,7 @@ Scenario: Delete a sub-resource (no body, dynamic URI)
   Then I ensure that the status code of the response is 204
 ```
 
-In the second example, `STORED_ORDER` and `STORED_ITEM` are keys in `ScenarioContext` set by a previous [[Then — Context|Steps-Then-Context]] step.
+In the second example, `STORED_ORDER` and `STORED_ITEM` are keys in `ScenarioContext` set by a previous [Then — Context](Steps-Then-Context) step.
 
 > Using `ScenarioContext` to pass data between scenarios is an [Anti-Pattern](https://cucumber.io/docs/guides/anti-patterns/). Use with deliberate intent, primarily in end-to-end test flows.
 
@@ -301,4 +301,4 @@ Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/](http
 
 ## Polling
 
-See [[When — Polling|Steps-When-Polling]] for steps that repeatedly call an endpoint until an expected status code or response body is received.
+See [When — Polling](Steps-When-Polling) for steps that repeatedly call an endpoint until an expected status code or response body is received.

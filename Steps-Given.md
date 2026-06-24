@@ -86,7 +86,7 @@ Given that the file {string} is used as the body
 Loads a JSON file as the request body for a subsequent `When` step.
 Required when you need to combine a pre-set body with dynamic URI element substitution, or when you simply prefer to keep large request bodies in files.
 
-The file path respects the base file path set by [[Set Base Path for Files|Steps-Given#set-base-path-for-files]].
+The file path respects the base file path set by [Set Base Path for Files](Steps-Given#set-base-path-for-files).
 
 ```gherkin
 Feature: Orders API

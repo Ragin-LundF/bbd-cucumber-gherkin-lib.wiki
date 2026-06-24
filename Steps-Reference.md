@@ -9,79 +9,79 @@ A flat table of every step signature in the library.
 
 | Step | Details |
 |------|---------|
-| `that the following users and tokens are existing` 📎 | [[Given — Authentication\|Steps-Given-Authentication#setting-users]] |
-| `that the user is {string}` | [[Given — Authentication\|Steps-Given-Authentication#setting-users]] |
-| `that the Bearer token is {string}` | [[Given — Authentication\|Steps-Given-Authentication#set-the-bearer-token-dynamically]] |
-| `that a bearer token without scopes is used` | [[Given — Authentication\|Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used]] |
-| `that all URLs are relative to {string}` | [[Given — Request Setup\|Steps-Given#set-base-path-for-urls]] |
-| `that the API path is {string}` | [[Given — Request Setup\|Steps-Given#set-a-uri-path-for-later-execution]] |
-| `that the file {string} is used as the body` | [[Given — Request Setup\|Steps-Given#set-a-body-from-json-file-for-later-execution]] |
-| `that the body of the request is` 📎 | [[Given — Request Setup\|Steps-Given#set-a-body-directly-for-later-execution]] |
-| `I set the value of the previously given body property {string} to {string}` | [[Given — Request Setup\|Steps-Given#body-manipulation]] |
-| `that all file paths are relative to {string}` | [[Given — Request Setup\|Steps-Given#set-base-path-for-files]] |
-| `I set the header {string} to {string}` | [[Given — Request Setup\|Steps-Given#simple-header-manipulation]] |
-| `I set the header {string} to {string} prefixed by {string}` | [[Given — Request Setup\|Steps-Given#prefix-for-header-manipulation]] |
-| `that the context contains the key {string} with the value {string}` | [[Given — Context\|Steps-Given-Context#set-a-static-value-to-the-context]] |
-| `that the context contains the following 'key' and 'value' pairs` 📎 | [[Given — Context\|Steps-Given-Context#set-multiple-static-values-to-the-context]] |
-| `that the stored data in the scenario context map has been reset` | [[Given — Context\|Steps-Given-Context#reset-the-scenario-context]] |
-| `that the request body in the scenario context map has been reset` | [[Given — Context\|Steps-Given-Context#reset-the-current-request-body]] |
-| `that the response JSON can contain arrays with extra elements` | [[JSON-Unit#ignore-extra-array-elements]] |
-| `that the response JSON can contain arrays in different order` | [[JSON-Unit#ignore-array-order]] |
-| `that the response JSON can contain extra fields` | [[JSON-Unit#ignore-extra-fields]] |
-| `that a request polls every {int} seconds for {int} times` | [[When — Polling\|Steps-When-Polling]] |
-| `that a requests polls every {int} seconds` | [[When — Polling\|Steps-When-Polling]] |
-| `that a requests polls for {int} times` | [[When — Polling\|Steps-When-Polling]] |
-| `that a date {int} days in the past is stored as {string}` | [[Common — Dates\|Steps-Common-Dates]] |
-| `that a date {int} months in the past is stored as {string}` | [[Common — Dates\|Steps-Common-Dates]] |
-| `that a date {int} years in the past is stored as {string}` | [[Common — Dates\|Steps-Common-Dates]] |
-| `that a date {int} days in the future is stored as {string}` | [[Common — Dates\|Steps-Common-Dates]] |
-| `that a date {int} months in the future is stored as {string}` | [[Common — Dates\|Steps-Common-Dates]] |
-| `that a date {int} years in the future is stored as {string}` | [[Common — Dates\|Steps-Common-Dates]] |
-| `that the database was initialized with the liquibase file {string}` | [[Common — Database\|Steps-Common-Database]] |
-| `that the SQL statements from the SQL file {string} was executed` | [[Common — Database\|Steps-Common-Database]] |
-| `that a proxy with host {string} and port {string} is configured` | [[Configuration#runtime-proxy]] |
-| `that the file {string} is stored as "FORM_FILE"` | [[When — REST Calls\|Steps-When#form-data-post]] |
+| `that the following users and tokens are existing` 📎 | [Given — Authentication](Steps-Given-Authentication#setting-users) |
+| `that the user is {string}` | [Given — Authentication](Steps-Given-Authentication#setting-users) |
+| `that the Bearer token is {string}` | [Given — Authentication](Steps-Given-Authentication#set-the-bearer-token-dynamically) |
+| `that a bearer token without scopes is used` | [Given — Authentication](Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used) |
+| `that all URLs are relative to {string}` | [Given — Request Setup](Steps-Given#set-base-path-for-urls) |
+| `that the API path is {string}` | [Given — Request Setup](Steps-Given#set-a-uri-path-for-later-execution) |
+| `that the file {string} is used as the body` | [Given — Request Setup](Steps-Given#set-a-body-from-json-file-for-later-execution) |
+| `that the body of the request is` 📎 | [Given — Request Setup](Steps-Given#set-a-body-directly-for-later-execution) |
+| `I set the value of the previously given body property {string} to {string}` | [Given — Request Setup](Steps-Given#body-manipulation) |
+| `that all file paths are relative to {string}` | [Given — Request Setup](Steps-Given#set-base-path-for-files) |
+| `I set the header {string} to {string}` | [Given — Request Setup](Steps-Given#simple-header-manipulation) |
+| `I set the header {string} to {string} prefixed by {string}` | [Given — Request Setup](Steps-Given#prefix-for-header-manipulation) |
+| `that the context contains the key {string} with the value {string}` | [Given — Context](Steps-Given-Context#set-a-static-value-to-the-context) |
+| `that the context contains the following 'key' and 'value' pairs` 📎 | [Given — Context](Steps-Given-Context#set-multiple-static-values-to-the-context) |
+| `that the stored data in the scenario context map has been reset` | [Given — Context](Steps-Given-Context#reset-the-scenario-context) |
+| `that the request body in the scenario context map has been reset` | [Given — Context](Steps-Given-Context#reset-the-current-request-body) |
+| `that the response JSON can contain arrays with extra elements` | [JSON-Unit](JSON-Unit#ignore-extra-array-elements) |
+| `that the response JSON can contain arrays in different order` | [JSON-Unit](JSON-Unit#ignore-array-order) |
+| `that the response JSON can contain extra fields` | [JSON-Unit](JSON-Unit#ignore-extra-fields) |
+| `that a request polls every {int} seconds for {int} times` | [When — Polling](Steps-When-Polling) |
+| `that a requests polls every {int} seconds` | [When — Polling](Steps-When-Polling) |
+| `that a requests polls for {int} times` | [When — Polling](Steps-When-Polling) |
+| `that a date {int} days in the past is stored as {string}` | [Common — Dates](Steps-Common-Dates) |
+| `that a date {int} months in the past is stored as {string}` | [Common — Dates](Steps-Common-Dates) |
+| `that a date {int} years in the past is stored as {string}` | [Common — Dates](Steps-Common-Dates) |
+| `that a date {int} days in the future is stored as {string}` | [Common — Dates](Steps-Common-Dates) |
+| `that a date {int} months in the future is stored as {string}` | [Common — Dates](Steps-Common-Dates) |
+| `that a date {int} years in the future is stored as {string}` | [Common — Dates](Steps-Common-Dates) |
+| `that the database was initialized with the liquibase file {string}` | [Common — Database](Steps-Common-Database) |
+| `that the SQL statements from the SQL file {string} was executed` | [Common — Database](Steps-Common-Database) |
+| `that a proxy with host {string} and port {string} is configured` | [Configuration](Configuration#runtime-proxy) |
+| `that the file {string} is stored as "FORM_FILE"` | [When — REST Calls](Steps-When#form-data-post) |
 
 ## When
 
 | Step | Details |
 |------|---------|
-| `executing a {httpMethod} call with previously given URI and body` | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call with previously given URI and body` | [[When — REST Calls\|Steps-When]] |
-| `executing a {httpMethod} call to {string} with previously given body` | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call to {string} with previously given body` | [[When — REST Calls\|Steps-When]] |
-| `executing a {httpMethod} call to {string} with the body from file {string}` | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call to {string} with the body from file {string}` | [[When — REST Calls\|Steps-When]] |
-| `executing a {httpMethod} call with previously given URI` | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call with previously given URI` | [[When — REST Calls\|Steps-When]] |
-| `executing a {httpMethod} call to {string}` | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call to {string}` | [[When — REST Calls\|Steps-When]] |
-| `executing a {httpMethod} call with previously given API path, body and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call with previously given API path, body and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
-| `executing a {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
-| `executing an authorized {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
-| `executing a form-data POST call to {string} with the fields` 📎 | [[When — REST Calls\|Steps-When#form-data-post]] |
-| `executing an authorized form-data POST call to {string} with the fields` 📎 | [[When — REST Calls\|Steps-When#form-data-post]] |
-| `executing a {httpMethod} poll request until the response code is {int}` | [[When — Polling\|Steps-When-Polling]] |
-| `executing an authorized {httpMethod} poll request until the response code is {int}` | [[When — Polling\|Steps-When-Polling]] |
-| `executing a {httpMethod} poll request until the response code is {int} and the body is equal to file {string}` | [[When — Polling\|Steps-When-Polling]] |
-| `executing an authorized {httpMethod} poll request until the response code is {int} and the body is equal to file {string}` | [[When — Polling\|Steps-When-Polling]] |
-| `executing a {httpMethod} poll request until the response code is {int} and the body is equal to` 📎 | [[When — Polling\|Steps-When-Polling]] |
-| `executing an authorized {httpMethod} poll request until the response code is {int} and the body is equal to` 📎 | [[When — Polling\|Steps-When-Polling]] |
+| `executing a {httpMethod} call with previously given URI and body` | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call with previously given URI and body` | [When — REST Calls](Steps-When) |
+| `executing a {httpMethod} call to {string} with previously given body` | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call to {string} with previously given body` | [When — REST Calls](Steps-When) |
+| `executing a {httpMethod} call to {string} with the body from file {string}` | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call to {string} with the body from file {string}` | [When — REST Calls](Steps-When) |
+| `executing a {httpMethod} call with previously given URI` | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call with previously given URI` | [When — REST Calls](Steps-When) |
+| `executing a {httpMethod} call to {string}` | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call to {string}` | [When — REST Calls](Steps-When) |
+| `executing a {httpMethod} call with previously given API path, body and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call with previously given API path, body and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [When — REST Calls](Steps-When) |
+| `executing a {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [When — REST Calls](Steps-When) |
+| `executing an authorized {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [When — REST Calls](Steps-When) |
+| `executing a form-data POST call to {string} with the fields` 📎 | [When — REST Calls](Steps-When#form-data-post) |
+| `executing an authorized form-data POST call to {string} with the fields` 📎 | [When — REST Calls](Steps-When#form-data-post) |
+| `executing a {httpMethod} poll request until the response code is {int}` | [When — Polling](Steps-When-Polling) |
+| `executing an authorized {httpMethod} poll request until the response code is {int}` | [When — Polling](Steps-When-Polling) |
+| `executing a {httpMethod} poll request until the response code is {int} and the body is equal to file {string}` | [When — Polling](Steps-When-Polling) |
+| `executing an authorized {httpMethod} poll request until the response code is {int} and the body is equal to file {string}` | [When — Polling](Steps-When-Polling) |
+| `executing a {httpMethod} poll request until the response code is {int} and the body is equal to` 📎 | [When — Polling](Steps-When-Polling) |
+| `executing an authorized {httpMethod} poll request until the response code is {int} and the body is equal to` 📎 | [When — Polling](Steps-When-Polling) |
 
 ## Then
 
 | Step | Details |
 |------|---------|
-| `I ensure that the status code of the response is {int}` | [[Then — Validation\|Steps-Then-Validation]] |
-| `I ensure that the body of the response is equal to the file {string}` | [[Then — Validation\|Steps-Then-Validation]] |
-| `I ensure that the body of the response is equal to` 📎 | [[Then — Validation\|Steps-Then-Validation]] |
-| `I ensure that the response code is {int} and the body is equal to` 📎 | [[Then — Validation\|Steps-Then-Validation]] |
-| `I ensure that the response code is {int} and the body is equal to the file {string}` | [[Then — Validation\|Steps-Then-Validation]] |
-| `I ensure that the body of the response contains a field {string} with the value {string}` | [[Then — Validation\|Steps-Then-Validation#validate-only-specific-fields]] |
-| `I ensure that the body of the response contains the following fields and values` 📎 | [[Then — Validation\|Steps-Then-Validation#validate-only-specific-fields]] |
-| `I ensure, that the header {string} is equal to {string}` | [[Then — Validation\|Steps-Then-Validation#validate-response-http-header]] |
-| `I ensure that the execution time is less than {long} ms` | [[Then — Timing\|Steps-Then-Time]] |
-| `I wait for {int} ms` | [[Then — Timing\|Steps-Then-Time]] |
-| `I store the string of the field {string} in the context {string} for later usage` | [[Then — Context\|Steps-Then-Context]] |
-| `I ensure that the result of the query of the file {string} is equal to the CSV file {string}` | [[Common — Database\|Steps-Common-Database]] |
+| `I ensure that the status code of the response is {int}` | [Then — Validation](Steps-Then-Validation) |
+| `I ensure that the body of the response is equal to the file {string}` | [Then — Validation](Steps-Then-Validation) |
+| `I ensure that the body of the response is equal to` 📎 | [Then — Validation](Steps-Then-Validation) |
+| `I ensure that the response code is {int} and the body is equal to` 📎 | [Then — Validation](Steps-Then-Validation) |
+| `I ensure that the response code is {int} and the body is equal to the file {string}` | [Then — Validation](Steps-Then-Validation) |
+| `I ensure that the body of the response contains a field {string} with the value {string}` | [Then — Validation](Steps-Then-Validation#validate-only-specific-fields) |
+| `I ensure that the body of the response contains the following fields and values` 📎 | [Then — Validation](Steps-Then-Validation#validate-only-specific-fields) |
+| `I ensure, that the header {string} is equal to {string}` | [Then — Validation](Steps-Then-Validation#validate-response-http-header) |
+| `I ensure that the execution time is less than {long} ms` | [Then — Timing](Steps-Then-Time) |
+| `I wait for {int} ms` | [Then — Timing](Steps-Then-Time) |
+| `I store the string of the field {string} in the context {string} for later usage` | [Then — Context](Steps-Then-Context) |
+| `I ensure that the result of the query of the file {string} is equal to the CSV file {string}` | [Common — Database](Steps-Common-Database) |

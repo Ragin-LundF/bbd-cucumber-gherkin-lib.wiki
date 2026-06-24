@@ -13,7 +13,7 @@
 
 Polling steps call an endpoint repeatedly until the expected HTTP status code (and optionally response body) is received, or until the configured retry limit is exhausted.
 
-Use polling instead of `Then I wait for {int} ms` ([[Then — Timing|Steps-Then-Time#wait-for-processing]]) when the endpoint gives an observable signal that processing is complete — poll until the signal appears rather than sleeping for a fixed time.
+Use polling instead of `Then I wait for {int} ms` ([Then — Timing](Steps-Then-Time#wait-for-processing)) when the endpoint gives an observable signal that processing is complete — poll until the signal appears rather than sleeping for a fixed time.
 
 The polling configuration resets before each scenario. The URL and body must be set with `Given` steps before the polling `When` step runs.
 
@@ -122,7 +122,7 @@ Feature: Job processing
 }
 ```
 
-See [[JSON-Unit]] for available matchers in the expected file.
+See [JSON-Unit](JSON-Unit) for available matchers in the expected file.
 
 
 ---

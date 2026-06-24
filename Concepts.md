@@ -38,9 +38,9 @@ This reads more naturally and matches Gherkin best practices.
 It is the primary mechanism for passing data between steps — for example, storing an ID from a `POST` response and using it in a subsequent `GET`.
 
 Values are written to the context by:
-- [[Given — Context|Steps-Given-Context]] sentences (`that the context contains the key … with the value …`)
-- [[Then — Context|Steps-Then-Context]] sentences (`I store the string of the field … in the context …`)
-- Predefined values in `application.yml` (see [[Configuration]])
+- [Given — Context](Steps-Given-Context) sentences (`that the context contains the key … with the value …`)
+- [Then — Context](Steps-Then-Context) sentences (`I store the string of the field … in the context …`)
+- Predefined values in `application.yml` (see [Configuration](Configuration))
 
 Values are read from the context automatically anywhere a step accepts a `{string}` argument —
 if the string matches a key in the context, the stored value is substituted.
