@@ -51,7 +51,7 @@ The glue package `com.ragin.bdd.cucumber.glue` registers all library steps autom
 
 ## 3. Configure the Spring test context
 
-Create `src/test/resources/application.yml`:
+Create `bdd-cucumber-gherkin-lib/src/test/resources/application.yml`:
 
 ```yaml
 cucumberTest:
@@ -72,7 +72,7 @@ See [[Configuration]] for all available options (proxy, SSL, predefined context 
 
 ## 4. Write your first feature
 
-Create `src/test/resources/features/hello/hello.feature`:
+Create `bdd-cucumber-gherkin-lib/src/test/resources/features/hello/hello.feature`:
 
 ```gherkin
 Feature: Hello API
@@ -100,7 +100,7 @@ Run it with your normal test command (`./gradlew test` or `mvn test`).
 
 For complex responses, keep expected JSON in a separate file so the feature stays readable.
 
-`src/test/resources/features/hello/expected/response.json`:
+`bdd-cucumber-gherkin-lib/src/test/resources/features/hello/expected/response.json`:
 ```json
 {
   "id": "${json-unit.matches:isValidUUID}",

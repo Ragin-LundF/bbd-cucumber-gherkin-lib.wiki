@@ -51,7 +51,7 @@ Feature: User management
     Then I ensure that the status code of the response is 200
 ```
 
-See examples at [src/test/resources/features/user/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/user/)
+See examples at [bdd-cucumber-gherkin-lib/src/test/resources/features/user/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/user/)
 
 
 ---
@@ -77,7 +77,7 @@ Scenario: Use a token stored in context (e.g. from a login response)
   Then I ensure that the status code of the response is 200
 ```
 
-See examples at [src/test/resources/features/header/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/header/)
+See examples at [bdd-cucumber-gherkin-lib/src/test/resources/features/header/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/header/)
 
 
 ---
@@ -91,7 +91,7 @@ The library supports two pre-configured Bearer tokens that are set once in `appl
 | `default`  | A token with valid scopes/authorities — used automatically for all `authorized` steps |
 | `noscope`  | A token without valid scopes — used for negative security tests |
 
-Configure them in `src/test/resources/application.yml`:
+Configure them in `bdd-cucumber-gherkin-lib/src/test/resources/application.yml`:
 
 ```yaml
 cucumberTest:

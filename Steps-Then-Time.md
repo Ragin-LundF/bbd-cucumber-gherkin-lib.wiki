@@ -39,7 +39,7 @@ Scenario: Send a message and wait for delivery
   And I ensure that the body of the response contains a field "unreadCount" with the value "1"
 ```
 
-Examples: [src/test/resources/features/performance/performance.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/performance/performance.feature)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/performance/performance.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/performance/performance.feature)
 
 
 ---
@@ -78,4 +78,4 @@ Scenario: Full create-and-fetch flow stays within SLA
   And I ensure that the execution time is less than 500 ms
 ```
 
-Examples: [src/test/resources/features/performance/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/performance/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/performance/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/performance/)

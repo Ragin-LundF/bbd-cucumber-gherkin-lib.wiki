@@ -296,4 +296,4 @@ Scenario: Set a prefixed header
   Then I ensure that the status code of the response is 200
 ```
 
-See examples at [src/test/resources/features/header/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/header/)
+See examples at [bdd-cucumber-gherkin-lib/src/test/resources/features/header/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/header/)

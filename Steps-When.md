@@ -294,7 +294,7 @@ Scenario: Submit a form without a file attachment
   Then I ensure that the status code of the response is 200
 ```
 
-Examples: [src/test/resources/features/form_data/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/form_data/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/)
 
 
 ---

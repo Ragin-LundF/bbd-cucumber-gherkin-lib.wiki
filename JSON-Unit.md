@@ -41,7 +41,7 @@ Beyond these matchers, [JSON-Unit](https://github.com/lukas-krecan/JsonUnit) its
 
 > **Note:** Only unparameterized custom matchers or bdd lib matchers can be used for single-field validation (`I ensure that the body of the response contains a field … with the value …`). Parameterized matchers require full-body file comparison.
 
-Examples: [src/test/resources/features/body_validation/field_compare.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/blob/main/src/test/resources/features/body_validation/field_compare.feature)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/body_validation/field_compare.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/blob/main/bdd-cucumber-gherkin-lib/src/test/resources/features/body_validation/field_compare.feature)
 
 
 ## Flexible Comparison
@@ -88,7 +88,7 @@ Annotation alternative:
 @bdd_lib_json_ignore_extra_fields
 ```
 
-Examples: [src/test/resources/features/flexible_json/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/flexible_json/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/flexible_json/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/flexible_json/)
 
 
 ## Custom Matchers

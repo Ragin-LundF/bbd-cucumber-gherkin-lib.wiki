@@ -168,4 +168,4 @@ Scenario: Public endpoint — wait for READY state
     """
 ```
 
-Examples: [src/test/resources/features/polling/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/polling/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/polling/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/polling/)

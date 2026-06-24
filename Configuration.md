@@ -143,8 +143,8 @@ it doesn't make sense to copy and maintain it in every feature.
 By defining it in the `application` file, it can be defined once and used everywhere.
 
 For an example, please have a look at:
-* Configuration: [application.yml](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/application.yml)
-* Test: [global_config/global_config.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/global_config/global_config.feature)
+* Configuration: [application.yml](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/application.yml)
+* Test: [global_config/global_config.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/global_config/global_config.feature)
 
 
 ### Base URL definition
@@ -278,7 +278,7 @@ Also ensure the `@ContextConfiguration` annotation does not include `DatabaseExe
 
 ### Automatic database reset
 
-Before every scenario the library looks for `src/test/resources/database/reset_database.xml`.
+Before every scenario the library looks for `bdd-cucumber-gherkin-lib/src/test/resources/database/reset_database.xml`.
 If present, this [Liquibase](https://www.liquibase.org) file is executed to reset the database state (truncate, delete, re-insert fixtures, etc.).
 
 ### Troubleshooting: H2 connection closed

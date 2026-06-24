@@ -18,7 +18,7 @@ The library supports end-to-end testing from REST API down to the database:
 - **SQL execution** — run arbitrary SQL to prepare data
 - **CSV comparison** — run a SQL query and compare results against a CSV file
 
-**Automatic reset:** Before every scenario, the library checks for `src/test/resources/database/reset_database.xml`.
+**Automatic reset:** Before every scenario, the library checks for `bdd-cucumber-gherkin-lib/src/test/resources/database/reset_database.xml`.
 If present, this Liquibase changelog is executed automatically — useful for truncating tables and re-inserting fixtures to guarantee a clean state.
 
 Database support is active by default. Disable it with `cucumberTest.databaseless=true`. See [[Configuration#database-support]].
@@ -55,7 +55,7 @@ Feature: Order processing
 
 The Liquibase file can contain `insert`, `delete`, `truncate`, or any other Liquibase change type.
 
-Examples: [src/test/resources/features/database/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/database/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/database/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/database/)
 
 
 ---
@@ -86,7 +86,7 @@ Feature: Invoice reports
     Then I ensure that the status code of the response is 200
 ```
 
-Examples: [src/test/resources/features/database/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/database/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/database/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/database/)
 
 
 ---
@@ -137,4 +137,4 @@ Feature: User creation
     And I ensure that the result of the query of the file "database/queries/select_active_users.sql" is equal to the CSV file "database/expected/active_users_after_delete.csv"
 ```
 
-Examples: [src/test/resources/features/database/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/database/)
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/database/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/database/)

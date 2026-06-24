@@ -268,11 +268,11 @@ Scenario: Verify security headers are set correctly
   And I ensure, that the header "Cache-Control" is equal to "no-store, no-cache"
 ```
 
-See [src/test/resources/features/header/header.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/header/header.feature)
+See [bdd-cucumber-gherkin-lib/src/test/resources/features/header/header.feature](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/header/header.feature)
 
 
 ---
 
 ## Examples
 
-Body validation examples: [src/test/resources/features/body_validation/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/resources/features/body_validation/)
+Body validation examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/body_validation/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/body_validation/)
