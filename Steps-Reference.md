@@ -40,7 +40,7 @@ A flat table of every step signature in the library.
 | `that the database was initialized with the liquibase file {string}` | [[Common — Database\|Steps-Common-Database]] |
 | `that the SQL statements from the SQL file {string} was executed` | [[Common — Database\|Steps-Common-Database]] |
 | `that a proxy with host {string} and port {string} is configured` | [[Configuration#runtime-proxy]] |
-| `that the file {string} is stored as "FORM_FILE"` | [[When — REST Calls\|Steps-When#execute-a-form-data-post-request]] |
+| `that the file {string} is stored as "FORM_FILE"` | [[When — REST Calls\|Steps-When#form-data-post]] |
 
 ## When
 
@@ -60,8 +60,8 @@ A flat table of every step signature in the library.
 | `executing an authorized {httpMethod} call with previously given API path, body and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
 | `executing a {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
 | `executing an authorized {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'` 📎 | [[When — REST Calls\|Steps-When]] |
-| `executing a form-data POST call to {string} with the fields` 📎 | [[When — REST Calls\|Steps-When#execute-a-form-data-post-request]] |
-| `executing an authorized form-data POST call to {string} with the fields` 📎 | [[When — REST Calls\|Steps-When#execute-a-form-data-post-request]] |
+| `executing a form-data POST call to {string} with the fields` 📎 | [[When — REST Calls\|Steps-When#form-data-post]] |
+| `executing an authorized form-data POST call to {string} with the fields` 📎 | [[When — REST Calls\|Steps-When#form-data-post]] |
 | `executing a {httpMethod} poll request until the response code is {int}` | [[When — Polling\|Steps-When-Polling]] |
 | `executing an authorized {httpMethod} poll request until the response code is {int}` | [[When — Polling\|Steps-When-Polling]] |
 | `executing a {httpMethod} poll request until the response code is {int} and the body is equal to file {string}` | [[When — Polling\|Steps-When-Polling]] |
@@ -78,8 +78,8 @@ A flat table of every step signature in the library.
 | `I ensure that the body of the response is equal to` 📎 | [[Then — Validation\|Steps-Then-Validation]] |
 | `I ensure that the response code is {int} and the body is equal to` 📎 | [[Then — Validation\|Steps-Then-Validation]] |
 | `I ensure that the response code is {int} and the body is equal to the file {string}` | [[Then — Validation\|Steps-Then-Validation]] |
-| `I ensure that the body of the response contains a field {string} with the value {string}` | [[Then — Validation\|Steps-Then-Validation#validate-only-special-fields-of-the-response-body]] |
-| `I ensure that the body of the response contains the following fields and values` 📎 | [[Then — Validation\|Steps-Then-Validation#validate-only-special-fields-of-the-response-body]] |
+| `I ensure that the body of the response contains a field {string} with the value {string}` | [[Then — Validation\|Steps-Then-Validation#validate-only-specific-fields]] |
+| `I ensure that the body of the response contains the following fields and values` 📎 | [[Then — Validation\|Steps-Then-Validation#validate-only-specific-fields]] |
 | `I ensure, that the header {string} is equal to {string}` | [[Then — Validation\|Steps-Then-Validation#validate-response-http-header]] |
 | `I ensure that the execution time is less than {long} ms` | [[Then — Timing\|Steps-Then-Time]] |
 | `I wait for {int} ms` | [[Then — Timing\|Steps-Then-Time]] |

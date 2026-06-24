@@ -259,7 +259,7 @@ Then I ensure that the body of the response is equal to the file "absolutePath:s
 
 ## Header Manipulation
 
-### Simple header
+### Simple Header Manipulation
 
 ```gherkin
 Given I set the header {string} to {string}
@@ -280,7 +280,7 @@ Scenario: Use a header value from context
   Then I ensure that the status code of the response is 200
 ```
 
-### Header with prefix
+### Prefix for Header Manipulation
 
 ```gherkin
 Given I set the header {string} to {string} prefixed by {string}
