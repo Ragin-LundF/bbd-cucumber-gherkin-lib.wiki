@@ -1,82 +1,39 @@
-# Welcome to the bbd-cucumber-gherkin-lib wiki!
+# bbd-cucumber-gherkin-lib
 
-## Basics
+A Cucumber/Gherkin library for Spring that ships ready-to-use BDD step definitions for REST API and database testing.
+Add the dependency, configure a Spring test context, and write `.feature` files — no step implementation boilerplate required.
 
-Here the possibilities for the configuration of the Cucumber BDD library are described.
-This includes things like:
+**New here?** Start with [[Getting Started|Getting-Started]].
 
-1. Default token configuration
-2. HTTP base path setup
-3. Proxy support
-4. SSL verification
-5. Database-less configuration
+---
 
-* [[Installation]]
-* [[Configuration and Integration|Configuration]]
-* [[Database / Databaseless Support|DatabaseSupport]]
-* [[Sentence Concept|SentenceConcept]]
+## Setup
 
+| Page | What it covers |
+|------|----------------|
+| [[Getting Started|Getting-Started]] | Full working example from dependency to first passing test |
+| [[Installation]] | Maven, Gradle (Groovy and Kotlin DSL), BOM |
+| [[Configuration]] | Spring setup, bearer tokens, proxy, SSL, database support |
+| [[Concepts]] | Given/When/Then conventions, ScenarioContext, file paths, And/But keywords |
 
-## Comparison and extension with JSON-Unit
+## Step Reference
 
-Answers can be validated with the help of JSON-Unit.
-In addition, there is the possibility to use matchers to simplify complex or repetitive validations or to make them more readable.
+| Page | What it covers |
+|------|----------------|
+| [[All Steps — Quick Reference|Steps-Reference]] | Every step signature in one table |
+| [[Given — Authentication|Steps-Given-Authentication]] | Define users, set Bearer tokens |
+| [[Given — Request Setup|Steps-Given]] | Base paths, file paths, headers, URL, request body |
+| [[Given — Context|Steps-Given-Context]] | Store static values, reset context |
+| [[When — REST Calls|Steps-When]] | Execute GET/POST/PUT/PATCH/DELETE requests |
+| [[When — Polling|Steps-When-Polling]] | Poll an endpoint until a condition is met |
+| [[Then — Validation|Steps-Then-Validation]] | Assert status code, response body, headers |
+| [[Then — Context|Steps-Then-Context]] | Store response fields for later steps |
+| [[Then — Timing|Steps-Then-Time]] | Wait for async processing, assert execution time |
+| [[Common — Dates|Steps-Common-Dates]] | Generate dynamic past/future dates |
+| [[Common — Database|Steps-Common-Database]] | Liquibase scripts, SQL execution, CSV result comparison |
 
-* [[JSON-Unit Matcher Support / Customize JSON-Unit Matcher|JsonUnitMatcherSupport]]
+## JSON Validation
 
-Partly there is a requirement to be more flexible with JSON responses, such as:
-
-1. Ignore additional fields in the response
-2. Ignore sorting of arrays
-3. Ignore additional array elements
-
-This can be achieved using annotations or sentences.
-
-* [[JSON-Unit Configuration to Ignore Elements/Array/Order|JsonValidationConfiguration]]
-
-## Sentences
-
-Some short hints before we start with the details:
-
-* If a path contains a template placeholder with `${}` like `${elementFromContext}` the library tries to replace this with `elementFromContext` in the context, if it exists.
-
-* Files can be added as relative path to a previously given base path or with an "absolute" path with the prefix `absolutePath:`. In the last case the system is using the base classpath as root.
-
-
-### Common
-
-* [[Database Related Sentences|SentencesDatabase]]
-* [[Definition and Comparing Dates with Sentences|SentencesDates]]
-
-### Given Sentences
-
-`Given` sentences are intended to "take something for granted", i.e. to make preparations so that the actual test can be performed successfully afterwards.
-
-As a rule, they are always the first step.
-
-The "natural order" of Cucumber tests is `Given` -> `When` -> `Then`.
-
-* [[Setting User(s) and Bearer Tokens|SentencesGivenUserToken]]
-* [[Set Base Path for Request/Result/Database Files|SentencesGivenFilePaths]]
-* [[Prepare and Reset the Context and set Static Values|SentencesGivenContextPreparation]]
-* [[Header Manipulation|SentencesGivenHeaderManipulation]]
-* [[REST URL and Request Body Preparation|SentencesGivenRequestPreparation]]
-
-### When Sentences
-
-`When` sentences are primarily intended to perform something.
-That is, the majority of the `When` assigned records execute the calls to an API that were passed by `Given` records.
-
-
-* [[Sentences for Calling REST Requests|SentencesWhenExecuteRestCall]]
-  * [[Polling|SentencesPolling]]
-
-### Then Sentences
-
-The `Then` sentences are for evaluation after something has been executed with `When`.
-
-* [[Wait Before Continue With Steps (Sleep)|SentencesThenWait]]
-* [[Validate Response Headers|SentencesThenValidateResponseHeaders]]
-* [[Validate Response Body and HTTP Code|SentencesThenValidateResponseBodyAndCode]]
-* [[Validate Performance and Execution Time|SentencesThenValidateExecutionTime]]
-* [[Read from a Response and Set It To a Scenario Context|SentencesThenSetResponseElementsToContext]]
+| Page | What it covers |
+|------|----------------|
+| [[JSON-Unit]] | Built-in matchers, custom matchers, flexible comparison (ignore fields/order/extra elements) |

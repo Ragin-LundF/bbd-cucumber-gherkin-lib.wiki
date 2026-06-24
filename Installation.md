@@ -1,21 +1,90 @@
 # Installation
 
-The library is available on Maven Central.
+The library is published to Maven Central under `io.github.ragin-lundf`.
 
+Check the [latest version](https://central.sonatype.com/artifact/io.github.ragin-lundf/bdd-cucumber-gherkin-lib) before pinning.
+
+## Single artifact
 
 ### Maven
 ```xml
 <dependency>
-	<groupId>io.github.ragin-lundf</groupId>
-	<artifactId>bdd-cucumber-gherkin-lib</artifactId>
-	<version>${version.bdd-cucumber-gherkin-lib}</version>
-	<scope>test</scope>
+    <groupId>io.github.ragin-lundf</groupId>
+    <artifactId>bdd-cucumber-gherkin-lib</artifactId>
+    <version>${version.bdd-cucumber-gherkin-lib}</version>
+    <scope>test</scope>
 </dependency>
 ```
 
-### Gradle
+### Gradle (Groovy DSL)
 ```groovy
 dependencies {
-    testImplementation "io.github.ragin-lundf:bdd-cucumber-gherkin-lib:${version.bdd-cucumber-gherkin-lib}"
+    testImplementation "io.github.ragin-lundf:bdd-cucumber-gherkin-lib:${version}"
 }
+```
+
+### Gradle (Kotlin DSL)
+```kotlin
+dependencies {
+    testImplementation("io.github.ragin-lundf:bdd-cucumber-gherkin-lib:${version}")
+}
+```
+
+## BOM (Bill of Materials)
+
+Use the BOM to align all `bdd-cucumber-gherkin-lib` artifact versions in one place:
+
+### Maven
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.github.ragin-lundf</groupId>
+            <artifactId>bdd-cucumber-gherkin-lib-bom</artifactId>
+            <version>${version.bdd-cucumber-gherkin-lib}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>io.github.ragin-lundf</groupId>
+        <artifactId>bdd-cucumber-gherkin-lib</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+```
+
+### Gradle (Kotlin DSL)
+```kotlin
+dependencies {
+    testImplementation(platform("io.github.ragin-lundf:bdd-cucumber-gherkin-lib-bom:${version}"))
+    testImplementation("io.github.ragin-lundf:bdd-cucumber-gherkin-lib")
+}
+```
+
+## Modular artifacts
+
+If you only need REST testing without database support:
+
+```xml
+<dependency>
+    <groupId>io.github.ragin-lundf</groupId>
+    <artifactId>bdd-cucumber-gherkin-lib-rest</artifactId>
+    <version>${version.bdd-cucumber-gherkin-lib}</version>
+    <scope>test</scope>
+</dependency>
+```
+
+For database-only:
+
+```xml
+<dependency>
+    <groupId>io.github.ragin-lundf</groupId>
+    <artifactId>bdd-cucumber-gherkin-lib-db</artifactId>
+    <version>${version.bdd-cucumber-gherkin-lib}</version>
+    <scope>test</scope>
+</dependency>
 ```

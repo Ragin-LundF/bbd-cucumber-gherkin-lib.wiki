@@ -1,4 +1,4 @@
-# Configuration and Integration
+# Configuration
 
 * [Support JUnit 5](#support-junit-5)
 * [Base Configuration](#base-configuration)
@@ -7,8 +7,9 @@
     * [Predefined ScenarioContext values](#predefined-scenariocontext-values)
     * [Base URL definition](#base-url-definition)
     * [Proxy support](#proxy-support)
-      * [Sentence to set a proxy for the communication at "runtime"](#sentence-to-set-a-proxy-for-the-communication-at-runtime)
+      * [Runtime proxy sentence](#runtime-proxy)
     * [Disable SSL verification](#disable-ssl-verification)
+* [Database Support](#database-support)
 
 
 ## Support JUnit 5
@@ -196,7 +197,7 @@ If a condition is not met, the proxy is not set.
 
 _Default is deactivated._
 
-#### Sentence to set a proxy for the communication at "runtime"
+#### Runtime proxy
 
 ```gherkin
 Given that a proxy with host "<string>" and port "<string>" is configured
@@ -234,3 +235,69 @@ cucumberTest:
 ```
 
 _Default is false._
+
+
+## Database Support
+
+### Enable database support
+
+Database support is active by default. To run without a database, set:
+
+`application.properties`:
+```properties
+cucumberTest.databaseless=true
+```
+
+`application.yaml`:
+```yaml
+cucumberTest:
+  databaseless: true
+```
+
+In some cases it is also necessary to disable Spring Boot's database autoconfiguration:
+
+`application.yaml`:
+```yaml
+spring:
+  autoconfigure:
+    exclude: >
+      org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,
+      org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+```
+
+Or as an annotation on your application class:
+```java
+@EnableAutoConfiguration(exclude = {
+    DataSourceAutoConfiguration.class,
+    DataSourceTransactionManagerAutoConfiguration.class,
+    HibernateJpaAutoConfiguration.class
+})
+```
+
+Also ensure the `@ContextConfiguration` annotation does not include `DatabaseExecutorService.class`.
+
+### Automatic database reset
+
+Before every scenario the library looks for `src/test/resources/database/reset_database.xml`.
+If present, this [Liquibase](https://www.liquibase.org) file is executed to reset the database state (truncate, delete, re-insert fixtures, etc.).
+
+### Troubleshooting: H2 connection closed
+
+If you use H2 in-memory databases, the Liquibase executor may fail with a "connection closed" error.
+Fix it by keeping the connection open:
+
+`application.properties`:
+```properties
+cucumberTest.liquibase.closeConnection=false
+```
+
+`application.yaml`:
+```yaml
+cucumberTest:
+  liquibase:
+    closeConnection: false
+```
+
+The default value is `false` (connection is not closed).
+
+For database step sentences, see [[Common — Database|Steps-Common-Database]].
