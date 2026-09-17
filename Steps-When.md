@@ -11,6 +11,7 @@
 * [Polling](#polling)
 
 URL paths can be shortened by setting a base path with [Given — Request Setup](Steps-Given#set-base-path-for-urls) before the `When` step.
+When the application runs more than one web server, the path also decides which one the call goes to — see [Multiple ports and services](Configuration#multiple-ports-and-services).
 
 
 ## HTTP Methods

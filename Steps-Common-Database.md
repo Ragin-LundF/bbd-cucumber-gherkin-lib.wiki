@@ -23,6 +23,8 @@ If present, this Liquibase changelog is executed automatically — useful for tr
 
 Database support is active by default. Disable it with `cucumberTest.databaseless=true`. See [Configuration](Configuration#database-support).
 
+Set `cucumberTest.logging.sql=true` to attach the executed statements to the report — see [Reporting](Reporting#what-is-reported).
+
 
 ---
 

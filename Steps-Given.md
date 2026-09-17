@@ -1,6 +1,7 @@
 # Given — Request Setup
 
 * [Set Base Path for URLs](#set-base-path-for-urls)
+* [Select the Target Service](#select-the-target-service)
 * [Set a URI Path for Later Execution](#set-a-uri-path-for-later-execution)
 * [Set a Body from JSON File for Later Execution](#set-a-body-from-json-file-for-later-execution)
 * [Set a Body Directly for Later Execution](#set-a-body-directly-for-later-execution)
@@ -46,6 +47,49 @@ With a context placeholder (e.g. set from a previous step or `application.yml`):
 Background:
   Given that all URLs are relative to "/api/v1/${TENANT_ID}/resources"
 ```
+
+When the application runs more than one web server, the base path is part of the path that decides
+which one a call is routed to — see [Routing rules](Configuration#routing-rules).
+
+
+---
+
+## Select the Target Service
+
+```gherkin
+Given that the service {string} is used
+```
+
+> Declare additional web servers under `cucumberTest.services` — see
+> [Multiple ports and services](Configuration#multiple-ports-and-services).
+
+Routes all following requests in the `Scenario` to the named web server, whatever the path looks
+like. Use `server` to switch back to the application. The selection is reset before every scenario.
+
+Only needed when the path alone is not enough. An actuator on its own port is reached without this
+step, because the `management` service claims the `/actuator` prefix.
+
+**Valid names:**
+- `server` — the application under test
+- `management` — the actuator child context, when it runs on its own port
+- every name configured under `cucumberTest.services`
+
+```gherkin
+Scenario: The mock confirms the payment before the application reports it
+  Given that the service "payment-mock" is used
+  When executing a POST call to "/payments/123/confirmations"
+  Then I ensure that the status code of the response is 201
+
+  Given that the service "server" is used
+  When executing an authorized GET call to "/api/v1/payments/123"
+  Then I ensure that the status code of the response is 200
+  And I ensure that the body of the response contains a field "status" with the value "CONFIRMED"
+```
+
+The name is resolved from `ScenarioContext` first, so a context key holding the service name works
+as well. An unknown name fails the step immediately and lists the names that are available.
+
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/multi_port/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/multi_port/)
 
 
 ---

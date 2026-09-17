@@ -108,6 +108,10 @@ cucumberTest.authorization.bearerToken.default=eyJfgEiooIfS[...]Bs_sadf4de
 cucumberTest.authorization.bearerToken.noscope=eyJhbGciOiJI[...]V_adQssw5c
 ```
 
+> **Changed in 3.8.0:** The kebab-case form `bearer-token` is accepted as well. When `noscope` is not
+> configured, the no-scope step sends no `Authorization` header at all instead of the literal string
+> `none`.
+
 By convention, any step containing `an authorized` in its name uses the `default` token automatically.
 No extra configuration step is needed in your feature files for the normal case.
 

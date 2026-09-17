@@ -156,4 +156,6 @@ Feature: Resource lifecycle
 | Poll until a condition is met | [When — Polling](Steps-When-Polling) |
 | Custom JSON matchers | [JSON-Unit](JSON-Unit) |
 | Proxy and SSL configuration | [Configuration](Configuration) |
+| Apps with more than one port | [Multiple ports and services](Configuration#multiple-ports-and-services) |
+| Console and report output | [Reporting](Reporting) |
 | Database (Liquibase, SQL, CSV) | [Common — Database](Steps-Common-Database) |

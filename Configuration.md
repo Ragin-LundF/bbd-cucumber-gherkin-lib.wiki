@@ -6,6 +6,9 @@
     * [Base token definition](#base-token-definition)
     * [Predefined ScenarioContext values](#predefined-scenariocontext-values)
     * [Base URL definition](#base-url-definition)
+    * [Multiple ports and services](#multiple-ports-and-services)
+      * [Routing rules](#routing-rules)
+      * [Keeping the application port for /actuator](#keeping-the-application-port-for-actuator)
     * [Proxy support](#proxy-support)
       * [Runtime proxy sentence](#runtime-proxy)
     * [Disable SSL verification](#disable-ssl-verification)
@@ -18,6 +21,7 @@ Example:
 ```kotlin
 package com.ragin.bdd.cucumbertests
 
+import com.ragin.bdd.cucumber.constants.BddLibConfigConstants
 import io.cucumber.junit.platform.engine.Constants
 import org.junit.platform.suite.api.ConfigurationParameter
 import org.junit.platform.suite.api.ExcludeTags
@@ -38,13 +42,24 @@ import org.junit.platform.suite.api.Suite
     key = Constants.PLUGIN_PROPERTY_NAME,
     value = "json:build/reports/cucumber/cucumber.json, " +
             "html:build/reports/cucumber/cucumber.html, " +
-            "junit:build/reports/cucumber/cucumber.xml"
+            "junit:build/reports/cucumber/cucumber.xml, " +
+            BddLibConfigConstants.Plugin.PLUGIN_PROPERTY_VALUES_DEFAULT
 )
 @ConfigurationParameter(key = Constants.PLUGIN_PUBLISH_ENABLED_PROPERTY_NAME, value = "true")
 // @ConfigurationParameter(key = Constants.FILTER_TAGS_PROPERTY_NAME, value = "not @ignore")
 @ExcludeTags("ignore")
 class CucumberRunner
 ```
+
+The last plugin entry adds the library's own console formatter and the run summary.
+Cucumber cannot register a plugin by itself, so it is appended to the plugins the project already
+configures. Leaving it out costs only the scenario and step tree on the console — the request and
+response lines come from the logging framework and need no plugin at all.
+See [Reporting](Reporting).
+
+> `BddLibConfigConstants.Plugin.PLUGIN_PROPERTY_VALUES_DEFAULT` expands to
+> `com.ragin.bdd.cucumber.plugin.BddPrettyFormatter, summary`. Use
+> `BddLibConfigConstants.Plugin.BDD_PRETTY` to add the formatter without the run summary.
 
 ## Base Configuration
 
@@ -117,6 +132,11 @@ cucumberTest:
       noscope: "second_token_for_alternatives"
 ```
 
+> **Changed in 3.8.0:** The tokens are bound as configuration properties, so the kebab-case form
+> `cucumberTest.authorization.bearer-token.noscope` is accepted as well. When `noscope` is not
+> configured, [Define That a Token Without Scopes Should Be Used](Steps-Given-Authentication#define-that-a-token-without-scopes-should-be-used)
+> sends no token instead of the literal string `none`.
+
 ### Predefined ScenarioContext values
 In order to predefine some global `ScenarioContext` values outside the gherkin definition,
 it is possible to add them to the `application.yaml`/`application.properties` file.
@@ -171,6 +191,137 @@ cucumberTest:
 ```
 
 _All parameters are optional. If nothing is being defined, it uses the default `http://localhost:<LocalServerPort>`._
+
+### Multiple ports and services
+
+> Applications that start more than one web server are addressed by name. A suite
+> with a single web server and no `cucumberTest.services` configuration resolves every URL exactly
+> as before.
+
+`cucumberTest.server.*` describes one server. An application that starts a second one — an actuator
+on its own port, a side car, a mock — addresses it by a logical name instead, so no protocol, host
+or port ever appears in a feature file.
+
+Spring Boot registers a `local.<name>.port` property for every web server it starts, and the library
+reads those properties. Both of these are therefore available without any configuration:
+
+| Name | Web server |
+|------|------------|
+| `server` | The application under test. This is the fallback for every path. |
+| `management` | The actuator child context, when it runs on its own port. |
+
+`management` claims the `/actuator` prefix, which is why a plain path is enough to reach it:
+
+```gherkin
+Scenario: Read the health endpoint from the management port
+  When executing a GET call to "/actuator/health"
+  Then I ensure that the status code of the response is 200
+```
+
+A server that Spring does not start itself is declared once and then addressed the same way:
+
+application.properties:
+```properties
+cucumberTest.services.payment-mock.host=localhost
+cucumberTest.services.payment-mock.port=${wiremock.server.port}
+cucumberTest.services.payment-mock.path-prefixes[0]=/payments
+```
+
+or
+
+application.yaml:
+```yaml
+cucumberTest:
+  services:
+    payment-mock:
+      host: "localhost"
+      port: "${wiremock.server.port}"
+      path-prefixes: ["/payments"]
+```
+
+The same keys override a detected service. To reach the actuator over HTTPS, declare only what
+differs:
+
+application.properties:
+```properties
+cucumberTest.services.management.protocol=https
+```
+
+or
+
+application.yaml:
+```yaml
+cucumberTest:
+  services:
+    management:
+      protocol: "https"
+```
+
+| Key | Default |
+|-----|---------|
+| `protocol` | `cucumberTest.server.protocol`, otherwise `http` |
+| `host` | `cucumberTest.server.host`, otherwise `localhost` |
+| `port` | the port Spring registered for this name |
+| `base-path` | the servlet context path for `server`, empty for every other service |
+| `path-prefixes` | `/actuator` for `management`, empty for every other service |
+
+Every key is optional, so a service that only needs a different port is one line.
+
+`base-path` is prepended to every URL of the service. `path-prefixes` only decides which service a
+path is routed to and is never added to the URL. Use `path-prefixes` when the feature file already
+spells the prefix out (`"/actuator/health"`) and `base-path` when it does not (`"/health"`).
+
+`protocol`, `host`, `port` and `base-path` may contain `${...}` placeholders. They are resolved when
+the request runs and not when the properties are bound, so a random port is always the current one.
+A placeholder that cannot be resolved fails the step that uses the service, naming the property — a
+service that is never addressed cannot break a scenario.
+
+#### Routing rules
+
+For every request, in this order:
+
+1. If the scenario selected a service with [Select the Target Service](Steps-Given#select-the-target-service), that service is used.
+2. Otherwise the path — including the base path from [Set Base Path for URLs](Steps-Given#set-base-path-for-urls) — is matched against the `path-prefixes` of every known service. The longest matching prefix wins, and a tie is broken by service name.
+3. Otherwise the request goes to `server`.
+
+The resulting URL is `<protocol>://<host>:<port><base-path><path>`.
+
+Two error messages come out of this resolution:
+
+* `Unknown service 'x'. Known services: management, server` — the name in the step matches neither a
+  detected nor a configured service. The message lists every name available at that moment.
+* `Service 'x' has unresolved placeholders: ${...}` — a `${...}` in the service configuration does
+  not exist in the Spring environment. Check the spelling, and check that the property is set before
+  the request runs; a Testcontainers port has to be registered with `@DynamicPropertySource` or an
+  `ApplicationContextInitializer`.
+
+Both fail the step instead of being reported as a missing response.
+
+#### Keeping the application port for /actuator
+
+> An application that already runs a management port now answers
+> `/actuator/...` from that port instead of returning 404 from the application port.
+
+This is the intended behaviour and needs no change in a feature file. To route `/actuator` back to
+the application port, give the management service an empty prefix list:
+
+application.properties:
+```properties
+cucumberTest.services.management.path-prefixes=
+```
+
+or
+
+application.yaml:
+```yaml
+cucumberTest:
+  services:
+    management:
+      path-prefixes: []
+```
+
+An empty list disables automatic routing for that service. It stays reachable through
+[Select the Target Service](Steps-Given#select-the-target-service).
 
 ### Proxy support
 This can be useful to use the cucumber tests together with [burp-scanner](https://portswigger.net/burp/vulnerability-scanner).
@@ -276,6 +427,10 @@ Or as an annotation on your application class:
 
 Also ensure the `@ContextConfiguration` annotation does not include `DatabaseExecutorService.class`.
 
+In `databaseless` mode the database steps are skipped rather than executed. Each skipped step is
+logged as a warning naming what was not executed, so a feature that still uses a database step does
+not fail silently.
+
 ### Automatic database reset
 
 Before every scenario the library looks for `bdd-cucumber-gherkin-lib/src/test/resources/database/reset_database.xml`.
@@ -283,21 +438,8 @@ If present, this [Liquibase](https://www.liquibase.org) file is executed to rese
 
 ### Troubleshooting: H2 connection closed
 
-If you use H2 in-memory databases, the Liquibase executor may fail with a "connection closed" error.
-Fix it by keeping the connection open:
-
-`application.properties`:
-```properties
-cucumberTest.liquibase.closeConnection=false
-```
-
-`application.yaml`:
-```yaml
-cucumberTest:
-  liquibase:
-    closeConnection: false
-```
-
-The default value is `false` (connection is not closed).
+> **Changed in 3.8.0:** The Liquibase connection is always closed after use, so this error no longer
+> occurs. `cucumberTest.liquibase.closeConnection` is still accepted but has no effect and will be
+> removed in the next major release. Remove it from your configuration.
 
 For database step sentences, see [Common — Database](Steps-Common-Database).

@@ -21,6 +21,7 @@ A flat table of every step signature in the library.
 | `that all file paths are relative to {string}` | [Given — Request Setup](Steps-Given#set-base-path-for-files) |
 | `I set the header {string} to {string}` | [Given — Request Setup](Steps-Given#simple-header-manipulation) |
 | `I set the header {string} to {string} prefixed by {string}` | [Given — Request Setup](Steps-Given#prefix-for-header-manipulation) |
+| `that the service {string} is used` | [Given — Request Setup](Steps-Given#select-the-target-service) |
 | `that the context contains the key {string} with the value {string}` | [Given — Context](Steps-Given-Context#set-a-static-value-to-the-context) |
 | `that the context contains the following 'key' and 'value' pairs` 📎 | [Given — Context](Steps-Given-Context#set-multiple-static-values-to-the-context) |
 | `that the stored data in the scenario context map has been reset` | [Given — Context](Steps-Given-Context#reset-the-scenario-context) |

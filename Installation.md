@@ -88,3 +88,11 @@ For database-only:
     <scope>test</scope>
 </dependency>
 ```
+
+> **Note:** Cucumber is pulled in through the Cucumber BOM. If you pin Cucumber artifacts
+> individually, add `io.cucumber:cucumber-pretty-formatter` — the library's report formatter needs
+> it. See [Reporting](Reporting).
+
+> **Note:** If you subclass the library's glue or hook classes, check the
+> [CHANGELOG](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/blob/main/CHANGELOG.md) before
+> upgrading.

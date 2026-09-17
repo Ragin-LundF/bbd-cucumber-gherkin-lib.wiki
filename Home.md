@@ -13,7 +13,8 @@ Add the dependency, configure a Spring test context, and write `.feature` files 
 |------|----------------|
 | [Getting Started](Getting-Started) | Full working example from dependency to first passing test |
 | [Installation](Installation) | Maven, Gradle (Groovy and Kotlin DSL), BOM |
-| [Configuration](Configuration) | Spring setup, bearer tokens, proxy, SSL, database support |
+| [Configuration](Configuration) | Spring setup, bearer tokens, multiple ports and services, proxy, SSL, database support |
+| [Reporting](Reporting) | Console output, report attachments, credential obfuscation, log levels |
 | [Concepts](Concepts) | Given/When/Then conventions, ScenarioContext, file paths, And/But keywords |
 
 ## Step Reference

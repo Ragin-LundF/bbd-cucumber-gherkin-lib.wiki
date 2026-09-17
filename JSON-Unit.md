@@ -240,6 +240,10 @@ Add custom matchers and formatters to the `@ContextConfiguration` `classes` in y
 })
 ```
 
+> A matcher that implements `org.hamcrest.Matcher` is registered as the Spring bean
+> itself, so a matcher with constructor dependencies keeps its injected state. A matcher without a
+> Spring bean is still instantiated through its no-argument constructor.
+
 See [CreateContextHooks.java](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/java/com/ragin/bdd/cucumbertests/hooks/CreateContextHooks.java)
 for a complete example. Custom matcher
 examples: [src/test/java/com/ragin/bdd/cucumbertests/hooks/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/src/test/java/com/ragin/bdd/cucumbertests/hooks/)
