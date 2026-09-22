@@ -6,7 +6,8 @@ A flat table of every step signature in the library.
 `📎` = requires a data table or doc-string body. See the linked page for the exact shape.
 
 The security steps need the separate `bdd-cucumber-gherkin-lib-security` module — see
-[Security Scan (DAST)](Security-Scan).
+[Security Scan (DAST)](Security-Scan). A suite that is not Cucumber drives the same scan through
+[Security Scan without Cucumber](Security-Scan-Core).
 
 ## Given
 

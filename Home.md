@@ -17,6 +17,7 @@ Add the dependency, configure a Spring test context, and write `.feature` files 
 | [Reporting](Reporting) | Console output, report attachments, credential obfuscation, log levels |
 | [Concepts](Concepts) | Given/When/Then conventions, ScenarioContext, file paths, And/But keywords |
 | [Security Scan (DAST)](Security-Scan) | Route the Cucumber run through a security scanner proxy and fail the build on findings |
+| [Security Scan without Cucumber](Security-Scan-Core) | The same scan from a plain jUnit suite — scan session and jUnit 5 extension, no Cucumber and no Spring |
 
 ## Step Reference
 

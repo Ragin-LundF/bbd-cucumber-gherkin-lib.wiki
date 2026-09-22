@@ -100,9 +100,26 @@ For the security scan (in addition to REST):
 </dependency>
 ```
 
+For a project that does **not** use Cucumber, the same scan is available without any Cucumber or
+Spring dependency:
+
+```xml
+<dependency>
+    <groupId>io.github.ragin-lundf</groupId>
+    <artifactId>bdd-cucumber-gherkin-lib-security-core</artifactId>
+    <version>${version.bdd-cucumber-gherkin-lib}</version>
+    <scope>test</scope>
+</dependency>
+```
+
 > **Note:** `bdd-cucumber-gherkin-lib-security` is deliberately **not** part of the
 > `bdd-cucumber-gherkin-lib` bundle — it needs Docker and is only useful for the runner that
 > executes the scan. See [Security Scan (DAST)](Security-Scan) for the setup.
+
+> **Note:** `bdd-cucumber-gherkin-lib-security-core` (new in 3.10.0) comes in transitively with
+> `bdd-cucumber-gherkin-lib-security`, so a Cucumber project never adds it explicitly. Add it alone
+> only to drive the scan from a plain jUnit suite — see
+> [Security Scan without Cucumber](Security-Scan-Core).
 
 > **Note:** Cucumber is pulled in through the Cucumber BOM. If you pin Cucumber artifacts
 > individually, add `io.cucumber:cucumber-pretty-formatter` — the library's report formatter needs

@@ -1,6 +1,8 @@
 # Security Scan (DAST)
 
 > **Added in 3.9.0** — module `bdd-cucumber-gherkin-lib-security`.
+> **Split in 3.10.0** into this module and `bdd-cucumber-gherkin-lib-security-core`.
+> **A project that uses the sentences needs no change** — see [The two modules](#the-two-modules).
 
 Dynamic application security testing driven from the Cucumber suite that already exists.
 
@@ -12,6 +14,7 @@ The current implementation is [OWASP ZAP](https://www.zaproxy.org/), but **nothi
 writes names a product** — the profile, the tags, the properties and the Gherkin sentences are all
 `security*`, so replacing the scanner costs one bean and no test changes.
 
+* [The two modules](#the-two-modules)
 * [How it works](#how-it-works)
 * [Prerequisites](#prerequisites)
 * [Setup](#setup)
@@ -25,7 +28,25 @@ writes names a product** — the profile, the tags, the properties and the Gherk
 * [Replay mode](#replay-mode)
 * [Replacing the scanner](#replacing-the-scanner)
 * [Architecture](#architecture)
+* [Upgrading from 3.9.0](#upgrading-from-390)
 * [Notes and caveats](#notes-and-caveats)
+
+## The two modules
+
+Since 3.10.0 the scan is published as two artifacts.
+
+| Artifact | Contains | Depends on |
+|----------|----------|------------|
+| `bdd-cucumber-gherkin-lib-security-core` | `SecurityScanner` abstraction, scan orchestration, finding gate, configuration objects, the Testcontainers based OWASP ZAP implementation, and the entry points a plain jUnit suite needs. | Jackson, Testcontainers, kotlin-logging. **No Spring, no Cucumber, no other module of this library.** |
+| `bdd-cucumber-gherkin-lib-security` | The Gherkin sentences, the lifecycle hooks and the Spring Boot auto-configuration on top of it. | the core module (transitively), plus the REST and core modules of this library. |
+
+**Nothing changes for a project that uses the Gherkin sentences.** The core module comes in
+transitively, and the sentences, tags, properties and beans are unchanged. This page is still the
+whole setup.
+
+The split exists so a project that does **not** run Cucumber — or runs on a different Spring Boot
+generation — can drive the same scan from a plain jUnit suite, through a scan session or a jUnit 5
+extension: see [Security Scan without Cucumber](Security-Scan-Core).
 
 ## How it works
 
@@ -44,7 +65,8 @@ called. Endpoints no scenario touches can be added by importing an OpenAPI defin
 ## Prerequisites
 
 - Docker — Testcontainers pulls the scanner image.
-- The REST module (`bdd-cucumber-gherkin-lib-security` depends on it transitively).
+- The REST module and `bdd-cucumber-gherkin-lib-security-core` — `bdd-cucumber-gherkin-lib-security`
+  depends on both transitively, so neither is added by hand.
 
 ## Setup
 
@@ -308,39 +330,62 @@ fun securityScanner(/* … */): SecurityScanner {
 }
 ```
 
-Every ZAP bean is declared `@ConditionalOnMissingBean(SecurityScanner::class)`, so yours wins and
-the ZAP ones are never created. No feature file, tag, property, sentence, Gradle task or CI change
-is needed.
+The single `SecurityScanner` bean of the auto-configuration is declared
+`@ConditionalOnMissingBean(SecurityScanner::class)`, so yours wins and ZAP is never started. No
+feature file, tag, property, sentence, Gradle task or CI change is needed.
+
+Since 3.10.0 that is **one** bean: `ZapSecurityScanner.create(properties)` builds the container and
+the API client internally, so there are no `ZapContainer` and `ZapApiClient` beans left to override.
 
 ## Architecture
 
 ```
   Feature files ──@securityScan──┐
-                                 │
-  SecurityScanHooks  ────────────┤   scanner independent
-  ThenSecurityScanGlue ──────────┤   (com.ragin.bdd.cucumber.security)
-  SecurityScan       ────────────┤
-  SecurityAlertGate  ────────────┘
+                                 │   this module
+  SecurityScanHooks  ────────────┤   (….security.hooks / .glue)
+  ThenSecurityScanGlue ──────────┘
+            │
+            ▼
+  SecurityScanSession ───────────┐
+  SecurityScan       ────────────┤   scanner independent
+  SecurityAlertGate  ────────────┘   (com.ragin.bdd.cucumber.security, security-core)
             │
             │ SecurityScanner (interface = the seam)
             ▼
   ZapSecurityScanner ────────────┐
   ZapContainer                   │   product specific
-  ZapApiClient                   │   (….security.zap)
+  ZapApiClient                   │   (….security.zap, security-core)
                           ───────┘
 
-  SecurityAlert, SecurityRisk, ProxyEndpoint      (….security.models)
-  SecurityScanProperties + one type per group     (….security.config)
+  SecurityAlert, SecurityRisk, ProxyEndpoint      (….security.models, security-core)
+  SecurityScanProperties + one type per group     (….security.config, security-core)
+  SecurityScanExtension                           (….security.junit, security-core)
 ```
 
-| Class                                                | Responsibility                                                                               |
-|------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| `SecurityScanHooks`                                  | Starts the scanner, exposes the host ports, wires the proxy, skips scenarios in replay mode. |
-| `ThenSecurityScanGlue`                               | The Gherkin sentences. Free of any product name.                                             |
-| `SecurityScan`                                       | Orchestration — what to attack and in which order.                                           |
-| `SecurityAlertGate`                                  | The verdict — ignore list, confidence threshold, risk threshold, failure message.            |
-| `SecurityScanner`                                    | The seam every implementation has to satisfy.                                                |
-| `ZapSecurityScanner`, `ZapContainer`, `ZapApiClient` | The only classes that know ZAP exists.                                                       |
+| Class                                                | Module        | Responsibility                                                                               |
+|------------------------------------------------------|---------------|----------------------------------------------------------------------------------------------|
+| `SecurityScanHooks`                                  | security      | Starts the scanner, exposes the host ports, wires the proxy, skips scenarios in replay mode. |
+| `ThenSecurityScanGlue`                               | security      | The Gherkin sentences. Free of any product name.                                             |
+| `SecurityScanBeanConfig`                             | security      | The auto-configuration: properties, scanner and session bean.                                |
+| `SecurityScanSession`                                | security-core | The lifecycle — start, hand out the proxy, scan, gate, stop. Shared with the jUnit entry point. |
+| `SecurityScan`                                       | security-core | Orchestration — what to attack and in which order.                                           |
+| `SecurityAlertGate`                                  | security-core | The verdict — ignore list, confidence threshold, risk threshold, failure message.            |
+| `SecurityScanner`                                    | security-core | The seam every implementation has to satisfy.                                                |
+| `SecurityScanExtension`                              | security-core | jUnit 5 lifecycle for a suite that is not Cucumber — see [Security Scan without Cucumber](Security-Scan-Core). |
+| `ZapSecurityScanner`, `ZapContainer`, `ZapApiClient` | security-core | The only classes that know ZAP exists.                                                       |
+
+## Upgrading from 3.9.0
+
+Feature files, tags, properties, profiles, the glue constant and the Gradle task are **unchanged**.
+The items below only concern a project that reached past the Gherkin sentences into the beans of
+the security module.
+
+| 3.9.0 | 3.10.0 |
+|-------|--------|
+| `SecurityScanProperties` carried `@ConfigurationProperties` | Plain data class, so the core module stays free of Spring. `SecurityScanBeanConfig` binds the prefix — named by `SecurityScanProperties.PREFIX` — with a `Binder`, which gives the same relaxed, constructor based binding. **Configuration files are unchanged.** |
+| `SecurityScan` bean | `SecurityScanSession` bean, which owns the scan and the scanner lifecycle. The hook and the steps share it, so the target list and the attack always work on the same state. `session.scan` still exposes the granular operations. |
+| `ZapContainer` and `ZapApiClient` beans | Gone. `ZapSecurityScanner.create(properties)` builds the stack; the single `SecurityScanner` bean stays `@ConditionalOnMissingBean`, so [replacing the scanner](#replacing-the-scanner) still costs one bean. |
+| ZAP API client on Spring's `RestClient` | JDK HTTP client. The `jdk.httpclient.allowRestrictedHeaders=host` system property the setup already required is unchanged. |
 
 ## Notes and caveats
 
