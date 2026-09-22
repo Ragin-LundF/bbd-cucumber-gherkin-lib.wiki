@@ -5,6 +5,9 @@ A flat table of every step signature in the library.
 `{httpMethod}` can be: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`.  
 `📎` = requires a data table or doc-string body. See the linked page for the exact shape.
 
+The security steps need the separate `bdd-cucumber-gherkin-lib-security` module — see
+[Security Scan (DAST)](Security-Scan).
+
 ## Given
 
 | Step | Details |
@@ -86,3 +89,10 @@ A flat table of every step signature in the library.
 | `I wait for {int} ms` | [Then — Timing](Steps-Then-Time) |
 | `I store the string of the field {string} in the context {string} for later usage` | [Then — Context](Steps-Then-Context) |
 | `I ensure that the result of the query of the file {string} is equal to the CSV file {string}` | [Common — Database](Steps-Common-Database) |
+| `I run the security scan for max. {int} minutes and fail on findings of risk {string} or higher` | [Security Scan](Security-Scan#sentences) |
+| `I import the API definition {string} into the security scanner` | [Security Scan](Security-Scan#sentences) |
+| `I run the security scan for max. {int} minutes` | [Security Scan](Security-Scan#sentences) |
+| `I ensure that no security finding has a risk of {string} or higher` | [Security Scan](Security-Scan#sentences) |
+| `I store the security scan report to the file {string}` | [Security Scan](Security-Scan#sentences) |
+| `I export the recorded security scan traffic to the file {string}` | [Security Scan](Security-Scan#sentences) |
+| `I make sure that the security scanner is stopped` | [Security Scan](Security-Scan#sentences) |

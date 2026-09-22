@@ -159,3 +159,4 @@ Feature: Resource lifecycle
 | Apps with more than one port | [Multiple ports and services](Configuration#multiple-ports-and-services) |
 | Console and report output | [Reporting](Reporting) |
 | Database (Liquibase, SQL, CSV) | [Common — Database](Steps-Common-Database) |
+| Security scan of the suite (DAST) | [Security Scan](Security-Scan) |

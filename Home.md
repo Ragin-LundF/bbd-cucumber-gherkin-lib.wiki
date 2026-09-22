@@ -16,6 +16,7 @@ Add the dependency, configure a Spring test context, and write `.feature` files 
 | [Configuration](Configuration) | Spring setup, bearer tokens, multiple ports and services, proxy, SSL, database support |
 | [Reporting](Reporting) | Console output, report attachments, credential obfuscation, log levels |
 | [Concepts](Concepts) | Given/When/Then conventions, ScenarioContext, file paths, And/But keywords |
+| [Security Scan (DAST)](Security-Scan) | Route the Cucumber run through a security scanner proxy and fail the build on findings |
 
 ## Step Reference
 
@@ -32,6 +33,7 @@ Add the dependency, configure a Spring test context, and write `.feature` files 
 | [Then — Timing](Steps-Then-Time) | Wait for async processing, assert execution time |
 | [Common — Dates](Steps-Common-Dates) | Generate dynamic past/future dates |
 | [Common — Database](Steps-Common-Database) | Liquibase scripts, SQL execution, CSV result comparison |
+| [Then — Security Scan](Security-Scan#sentences) | Run the DAST scan, write the report, fail on findings |
 
 ## JSON Validation
 

@@ -13,6 +13,7 @@
       * [Runtime proxy sentence](#runtime-proxy)
     * [Disable SSL verification](#disable-ssl-verification)
 * [Database Support](#database-support)
+* [Security Scan Support](#security-scan-support)
 
 
 ## Support JUnit 5
@@ -443,3 +444,33 @@ If present, this [Liquibase](https://www.liquibase.org) file is executed to rese
 > removed in the next major release. Remove it from your configuration.
 
 For database step sentences, see [Common — Database](Steps-Common-Database).
+
+
+## Security Scan Support
+
+The DAST security scan lives in its own module (`bdd-cucumber-gherkin-lib-security`) and is
+configured under the `cucumbertest.security` prefix. It is off by default — while
+`cucumbertest.security.enabled` is `false`, every hook and step of the module is a no-op, so the
+dependency can stay on the test classpath of the regular Cucumber run.
+
+```yaml
+cucumbertest:
+    server:
+        protocol: http
+        host: host.testcontainers.internal
+        port: ${server.port}
+
+    security:
+        enabled: true
+        target:
+            host: host.testcontainers.internal
+            exposed-ports:
+                - ${server.port}
+```
+
+Because the application under test runs on the host while the scanner runs in a container, the scan
+profile has to point `cucumbertest.server.host` at the Testcontainers host alias — otherwise the
+scanner cannot reach the application.
+
+The full property table, the runner and Gradle setup, the sentences and the replay mode are on
+[Security Scan (DAST)](Security-Scan).
