@@ -9,6 +9,10 @@ The security steps need the separate `bdd-cucumber-gherkin-lib-security` module 
 [Security Scan (DAST)](Security-Scan). A suite that is not Cucumber drives the same scan through
 [Security Scan without Cucumber](Security-Scan-Core).
 
+The CVE steps need the separate `bdd-cucumber-gherkin-lib-security-cve` module — see
+[CVE Scan of the Dependencies](CVE-Scan). A suite that is not Cucumber uses
+[CVE Scan without Cucumber](CVE-Scan-Core).
+
 ## Given
 
 | Step | Details |
@@ -97,3 +101,5 @@ The security steps need the separate `bdd-cucumber-gherkin-lib-security` module 
 | `I store the security scan report to the file {string}` | [Security Scan](Security-Scan#sentences) |
 | `I export the recorded security scan traffic to the file {string}` | [Security Scan](Security-Scan#sentences) |
 | `I make sure that the security scanner is stopped` | [Security Scan](Security-Scan#sentences) |
+| `I scan the dependencies for known vulnerabilities and fail on findings of severity {string} or higher` | [CVE Scan](CVE-Scan#sentences) |
+| `I scan the artifacts {string} for known vulnerabilities and fail on findings of severity {string} or higher` | [CVE Scan](CVE-Scan#sentences) |

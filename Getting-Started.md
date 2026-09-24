@@ -161,3 +161,5 @@ Feature: Resource lifecycle
 | Database (Liquibase, SQL, CSV) | [Common — Database](Steps-Common-Database) |
 | Security scan of the suite (DAST) | [Security Scan](Security-Scan) |
 | Security scan without Cucumber | [Security Scan without Cucumber](Security-Scan-Core) |
+| CVE scan of the dependencies | [CVE Scan](CVE-Scan) |
+| CVE scan without Cucumber | [CVE Scan without Cucumber](CVE-Scan-Core) |

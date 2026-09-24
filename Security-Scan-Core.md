@@ -1,6 +1,8 @@
 # Security Scan without Cucumber
 
 > **Added in 3.10.0** — module `bdd-cucumber-gherkin-lib-security-core`.
+> **3.11.0:** pass the report directory to `ReportProperties` — this module reads no system
+> properties, see [Scan session](#scan-session).
 
 The same DAST (dynamic application security testing) scan as [Security Scan (DAST)](Security-Scan),
 driven from a plain jUnit suite instead of from Cucumber.
@@ -92,7 +94,11 @@ called. Endpoints no test touches are added by importing an API definition
 `SecurityScanSession` is the whole lifecycle in one object:
 
 ```kotlin
-val properties = SecurityScanProperties(enabled = true)
+val properties = SecurityScanProperties(
+    enabled = true,
+    // hand the report directory over - nothing in this module reads system properties
+    report = ReportProperties(outputDir = "build/reports/security")
+)
 
 SecurityScanSession(properties, ZapSecurityScanner.create(properties)).use { session ->
     val proxy = session.start(hostPorts = setOf(port))
@@ -102,6 +108,11 @@ SecurityScanSession(properties, ZapSecurityScanner.create(properties)).use { ses
     session.scanAndVerify(maxDuration = Duration.ofMinutes(30), failFrom = SecurityRisk.MEDIUM)
 }
 ```
+
+This module reads no system properties: a `-Dcucumbertest.security.report.output-dir=…` has no
+effect here, the directory is whatever `ReportProperties.outputDir` says (default `.`). With Spring
+Boot and the [binding below](#configuration), the property in the `application.yaml` — or a system
+property of the same name — sets it.
 
 `close()` stops the scanner, so `use` (Kotlin) or try-with-resources (Java) is enough to clean up
 even when the gate fails the build.
@@ -259,6 +270,11 @@ Filtering on a single one would silently drop findings on the others.
 
 - Automated scanners produce false positives. Every finding has to be checked manually; use
   `alerts.ignored-rule-ids` for the ones you have assessed and accepted, with a comment saying why.
+  Since 3.11.0 ignored rules are dropped by the gate **and** left out of the report (ZAP marks them
+  as false positive through the `alertFilters` add-on, which `zap-stable` bundles; without it a
+  warning is logged and only the report still lists them).
+- Since 3.11.0 the ZAP API client is pinned to HTTP/1.1. Over HTTP/2 the `Host: zap` header got lost
+  after the first call and the scan failed with `Unrecognized token 'ZAP'`.
 - A floating image tag means two builds of the same commit can report different findings. Pin
   `scanner.image` when a run has to be reproducible.
 - The scan only covers what the proxy recorded. Growing the test suite grows the attack surface.

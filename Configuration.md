@@ -14,6 +14,7 @@
     * [Disable SSL verification](#disable-ssl-verification)
 * [Database Support](#database-support)
 * [Security Scan Support](#security-scan-support)
+* [CVE Scan Support](#cve-scan-support)
 
 
 ## Support JUnit 5
@@ -65,6 +66,11 @@ See [Reporting](Reporting).
 ## Base Configuration
 
 ### Support for database-less applications
+
+> This setting only matters when the full library (`bdd-cucumber-gherkin-lib`) is used, or
+> `bdd-cucumber-gherkin-lib-db` is otherwise on the classpath. A project that only depends on
+> `bdd-cucumber-gherkin-lib-rest` has no database beans and does not need it.
+
 To configure the library to run database-less, it is necessary to set up the following configuration in the `application.yaml` file:
 
 application.properties:
@@ -472,5 +478,33 @@ Because the application under test runs on the host while the scanner runs in a 
 profile has to point `cucumbertest.server.host` at the Testcontainers host alias — otherwise the
 scanner cannot reach the application.
 
+The report directory is set in the profile (`cucumbertest.security.report.output-dir`); a system
+property of the same name overrides it.
+
 The full property table, the runner and Gradle setup, the sentences and the replay mode are on
 [Security Scan (DAST)](Security-Scan).
+
+
+## CVE Scan Support
+
+The CVE scan of the dependencies lives in its own module (`bdd-cucumber-gherkin-lib-security-cve`)
+and is configured under the `cucumbertest.security.cve` prefix. It is independent of the DAST scan
+and off by default — while `cucumbertest.security.cve.enabled` is `false`, every step is a no-op.
+Its glue is `BddLibConfigConstants.GLUE_PROPERTY_VALUES_SECURITY_CVE`.
+
+```yaml
+cucumbertest:
+    security:
+        cve:
+            enabled: true
+            vulnerabilities:
+                excluded-packages:
+                    - "org.junit*:*"
+                    - "io.cucumber:*"
+                    - "org.testcontainers:*"
+            report:
+                output-dir: build/reports/cve-scan
+```
+
+The full property table, the database sources, the runner and Gradle setup and the sentences are on
+[CVE Scan of the Dependencies](CVE-Scan).

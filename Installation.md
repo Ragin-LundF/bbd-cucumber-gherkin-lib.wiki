@@ -112,6 +112,19 @@ Spring dependency:
 </dependency>
 ```
 
+For the CVE scan of the dependencies (new in 3.11.0), independent of the security scan above:
+
+```xml
+<dependency>
+    <groupId>io.github.ragin-lundf</groupId>
+    <artifactId>bdd-cucumber-gherkin-lib-security-cve</artifactId>
+    <version>${version.bdd-cucumber-gherkin-lib}</version>
+    <scope>test</scope>
+</dependency>
+```
+
+Without Cucumber, use `bdd-cucumber-gherkin-lib-security-cve-core` instead.
+
 > **Note:** `bdd-cucumber-gherkin-lib-security` is deliberately **not** part of the
 > `bdd-cucumber-gherkin-lib` bundle — it needs Docker and is only useful for the runner that
 > executes the scan. See [Security Scan (DAST)](Security-Scan) for the setup.
@@ -120,6 +133,11 @@ Spring dependency:
 > `bdd-cucumber-gherkin-lib-security`, so a Cucumber project never adds it explicitly. Add it alone
 > only to drive the scan from a plain jUnit suite — see
 > [Security Scan without Cucumber](Security-Scan-Core).
+
+> **Note:** `bdd-cucumber-gherkin-lib-security-cve` is not part of the bundle either — it needs
+> Docker. `bdd-cucumber-gherkin-lib-security-cve-core` comes in transitively with it and has no
+> Cucumber or Spring dependency. Both are managed by the BOM. See
+> [CVE Scan of the Dependencies](CVE-Scan) and [CVE Scan without Cucumber](CVE-Scan-Core).
 
 > **Note:** Cucumber is pulled in through the Cucumber BOM. If you pin Cucumber artifacts
 > individually, add `io.cucumber:cucumber-pretty-formatter` — the library's report formatter needs

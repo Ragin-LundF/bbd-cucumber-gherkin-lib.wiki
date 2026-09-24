@@ -3,6 +3,11 @@
 > **Added in 3.9.0** — module `bdd-cucumber-gherkin-lib-security`.
 > **Split in 3.10.0** into this module and `bdd-cucumber-gherkin-lib-security-core`.
 > **A project that uses the sentences needs no change** — see [The two modules](#the-two-modules).
+> **3.11.0:** the report directory comes from the profile, ignored rules are left out of the report,
+> and the `Unrecognized token 'ZAP'` failure is fixed — see [Changes in 3.11.0](#changes-in-3110).
+
+Looking for known vulnerabilities in the **libraries** rather than in the running application? That
+is the [CVE Scan of the Dependencies](CVE-Scan), a separate module.
 
 Dynamic application security testing driven from the Cucumber suite that already exists.
 
@@ -29,6 +34,7 @@ writes names a product** — the profile, the tags, the properties and the Gherk
 * [Replacing the scanner](#replacing-the-scanner)
 * [Architecture](#architecture)
 * [Upgrading from 3.9.0](#upgrading-from-390)
+* [Changes in 3.11.0](#changes-in-3110)
 * [Notes and caveats](#notes-and-caveats)
 
 ## The two modules
@@ -153,6 +159,9 @@ cucumbertest:
         alerts:
             ignored-rule-ids:
                 - "40042"   # Spring Actuator Information Leak
+        report:
+            # relative to the working directory of the test JVM, i.e. the module directory
+            output-dir: build/reports/security
 ```
 
 See [Configuration — Base URL definition](Configuration#base-url-definition) and
@@ -176,8 +185,8 @@ tasks.register('cucumberSecurity', Test) {
     systemProperty 'sun.net.http.allowRestrictedHeaders', 'true'
     systemProperty 'jdk.httpclient.allowRestrictedHeaders', 'host'
 
-    // the test JVM runs in the module directory - write the report next to the other top level artifacts
-    systemProperty 'cucumbertest.security.report.output-dir', rootProject.projectDir.absolutePath
+    // optional: override the report directory of the profile, e.g. to collect it at the root project
+    // systemProperty 'cucumbertest.security.report.output-dir', rootProject.projectDir.absolutePath
 
     onlyIf("Execute only if cucumberSecurity task is called directly") {
         gradle.startParameter.taskNames.contains("cucumberSecurity")
@@ -239,11 +248,11 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `scan.poll-interval`      | `10s`                                  | How often scan progress is polled.                                                                                                       |
 | `scan.recurse`            | `true`                                 | Attack the whole tree below a target, not just the exact URL.                                                                            |
 | `scan.in-scope-only`      | `false`                                | Also attack URLs the scanner does not consider part of a configured context.                                                             |
-| `alerts.ignored-rule-ids` | *(empty)*                              | Scanner rule ids to ignore, e.g. ZAP `40042` = Spring Actuator Information Leak.                                                         |
+| `alerts.ignored-rule-ids` | *(empty)*                              | Scanner rule ids to ignore, e.g. ZAP `40042` = Spring Actuator Information Leak. Dropped by the gate and, since 3.11.0, left out of the report. |
 | `alerts.min-confidence`   | `LOW`                                  | Findings below this confidence are dropped.                                                                                              |
 | `report.template`         | `traditional-html`                     | Report template.                                                                                                                         |
 | `report.title`            | `Security scan`                        | Report title.                                                                                                                            |
-| `report.output-dir`       | `.`                                    | Directory the report is written to, absolute or relative to the working directory.                                                       |
+| `report.output-dir`       | `.`                                    | Directory the report is written to, absolute or relative to the working directory. Set it in the profile; a system property of the same name overrides it. Without Spring, pass it to `ReportProperties`. |
 | `report.file-name`        | `security-report.html`                 | Report file name.                                                                                                                        |
 | `recording.export`        | `true`                                 | Export the recorded traffic (HAR) after the run.                                                                                         |
 | `recording.export-path`   | `build/reports/security/recording.har` | Where the recording is written.                                                                                                          |
@@ -387,11 +396,38 @@ the security module.
 | `ZapContainer` and `ZapApiClient` beans | Gone. `ZapSecurityScanner.create(properties)` builds the stack; the single `SecurityScanner` bean stays `@ConditionalOnMissingBean`, so [replacing the scanner](#replacing-the-scanner) still costs one bean. |
 | ZAP API client on Spring's `RestClient` | JDK HTTP client. The `jdk.httpclient.allowRestrictedHeaders=host` system property the setup already required is unchanged. |
 
+## Changes in 3.11.0
+
+No configuration change is required; all three items apply on upgrade.
+
+**The report directory comes from the configuration.** `cucumbertest.security.report.output-dir` is
+set in the profile like every other property, and a system property of the same name still
+overrides it — so an existing Gradle task that sets the system property keeps working, but the
+system property is no longer needed. The framework independent core module reads no system
+properties: a project that creates `SecurityScanProperties` itself passes the directory to
+`ReportProperties(outputDir = …)` — see
+[Security Scan without Cucumber](Security-Scan-Core#scan-session).
+
+**`alerts.ignored-rule-ids` is applied to the report.** Up to 3.10.0 the ignore list was only used by
+the gate, so the HTML report still listed every ignored rule. ZAP now marks each ignored rule id as
+false positive through a global alert filter registered right after start — before any proxied or
+replayed traffic — and the report is generated with
+`includedConfidences=Low|Medium|High|Confirmed`, so false positives are left out. The filters need
+the `alertFilters` add-on, which `zap-stable` bundles; without it a warning is logged and only the
+report is affected, the gate still drops the rules.
+
+**Fixed: the scan failed with `Unrecognized token 'ZAP'`.** The JDK HTTP client talks HTTP/2 by
+default and ZAP accepts the `h2c` upgrade on the first API call. HTTP/2 has no `Host` header, so
+every later call lost the `Host: zap` that separates ZAP's API from its proxy: ZAP forwarded the call
+to `localhost:<port>` and answered with a 502 error page instead of JSON — typically on the start of
+the active scan. The ZAP API client is pinned to HTTP/1.1 now. The two `allowRestrictedHeaders`
+system properties are still required.
+
 ## Notes and caveats
 
 - Automated scanners produce false positives. Every finding has to be checked manually; use
   `cucumbertest.security.alerts.ignored-rule-ids` for the ones you have assessed and accepted, with
-  a comment saying why.
+  a comment saying why. Ignored rules are dropped by the gate and left out of the report.
 - A floating image tag means two builds of the same commit can report different findings.
 - The scan only covers what the proxy recorded. Growing the functional suite grows the attack
   surface.
