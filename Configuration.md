@@ -482,7 +482,9 @@ profile has to point `cucumbertest.server.host` at the Testcontainers host alias
 scanner cannot reach the application.
 
 The report directory is set in the profile (`cucumbertest.security.report.output-dir`); a system
-property of the same name overrides it.
+property of the same name overrides it. Since 3.14.1 `cucumbertest.security.report.templates` lists
+every report to write (default: the library's own `bdd-modern-plus` HTML and `traditional-xml`) — see
+[Security Scan — Reports](Security-Scan#reports).
 
 Accepted findings are dropped with `cucumbertest.security.alerts.ignored-rule-ids` (a whole rule) or,
 since 3.13.0, with `cucumbertest.security.alerts.alert-filter` (a rule limited to a url, parameter,

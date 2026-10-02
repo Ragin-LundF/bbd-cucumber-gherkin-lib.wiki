@@ -5,6 +5,8 @@
 > properties, see [Scan session](#scan-session).
 > **3.12.0:** the browser based scan rules are off by default (`ScannerProperties.browserEnabled`).
 > **3.13.0:** `AlertProperties.alertFilter` takes ZAP alert filters — see [Configuration](#configuration).
+> **3.14.1 (breaking):** `ReportProperties.templates` replaces `template` and `fileName`, and
+> `SecurityScanner.storeReport` takes the template — see [Reports](#reports).
 
 The same DAST (dynamic application security testing) scan as [Security Scan (DAST)](Security-Scan),
 driven from a plain jUnit suite instead of from Cucumber.
@@ -99,7 +101,14 @@ called. Endpoints no test touches are added by importing an API definition
 val properties = SecurityScanProperties(
     enabled = true,
     // hand the report directory over - nothing in this module reads system properties
-    report = ReportProperties(outputDir = "build/reports/security")
+    report = ReportProperties(
+        outputDir = "build/reports/security",
+        // optional, this is the default: the library's own all-in-one HTML plus ZAP's XML
+        templates = listOf(
+            ReportTemplateProperties(template = ReportProperties.OWN_HTML_TEMPLATE, fileName = "security-report.html"),
+            ReportTemplateProperties(template = "traditional-xml", fileName = "security-report.xml")
+        )
+    )
 )
 
 SecurityScanSession(properties, ZapSecurityScanner.create(properties)).use { session ->
@@ -226,7 +235,8 @@ opt out of a single part:
 | `awaitAnalysis()` | Wait for the passive analysis on its own. |
 | `relevantAlerts()` | The findings after ignore list and confidence threshold. |
 | `verifyAlerts(failFrom)` | The gate on its own. |
-| `storeReport(destination)` | Write the report. |
+| `storeReports(outputDir)` | Write every report of `report.templates`; `outputDir` defaults to `report.outputDir`. Since 3.14.1. |
+| `storeReport(template, destination)` | Write one report with any template. Since 3.14.1 the template is a parameter. |
 | `exportRecording(destination)` | Write the HAR recording. |
 | `scanAndVerify(maxDuration, failFrom)` | All of the above in the default order. |
 
@@ -235,6 +245,46 @@ when the scanner reports one — the parameter that triggered it.
 
 Risk and confidence levels, in order: `INFORMATIONAL` < `LOW` < `MEDIUM` < `HIGH`.
 
+## Reports
+
+> **Changed in 3.14.1** — `templates` replaces `template` and `fileName`.
+
+`ReportProperties.templates` is the list of reports written after the scan, each a
+`ReportTemplateProperties(template, fileName)` below `outputDir`:
+
+```kotlin
+val report = ReportProperties(
+    outputDir = "build/reports/security",
+    templates = listOf(
+        ReportTemplateProperties(template = ReportProperties.OWN_HTML_TEMPLATE, fileName = "security-report.html"),
+        ReportTemplateProperties(template = "traditional-xml", fileName = "security-report.xml"),
+        ReportTemplateProperties(template = "traditional-html-plus", fileName = "security-report-zap.html")
+    )
+)
+```
+
+- `ReportProperties.OWN_HTML_TEMPLATE` (`bdd-modern-plus`) is the library's own all-in-one HTML report,
+  rendered from ZAP's `traditional-json-plus`. Every other name is passed to the scanner as is — for
+  ZAP any of its [report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/).
+- The default is `bdd-modern-plus` → `security-report.html` plus `traditional-xml` → `security-report.xml`.
+- A blank `template` or `fileName` fails in the constructor.
+- `scanAndVerify` and `storeReports()` attempt every report, then rethrow the first failure with the
+  later ones attached as suppressed.
+
+The report content and a Jenkins setup are described in [Security Scan — Reports](Security-Scan#reports).
+
+Migration from 3.13.0:
+
+```kotlin
+// before
+ReportProperties(outputDir = "build/reports/security", template = "traditional-html-plus", fileName = "security-report.html")
+// after
+ReportProperties(
+    outputDir = "build/reports/security",
+    templates = listOf(ReportTemplateProperties(template = "traditional-html-plus", fileName = "security-report.html"))
+)
+```
+
 ## Replacing the scanner
 
 Implement `SecurityScanner` and pass your own instance to the session or the extension:
@@ -242,6 +292,10 @@ Implement `SecurityScanner` and pass your own instance to the session or the ext
 ```kotlin
 SecurityScanSession(properties, MyOtherScanner(/* … */)).use { session -> /* … */ }
 ```
+
+Since 3.14.1 the scanner writes one report per call and gets the template:
+`storeReport(template: String, destination: Path)`. The template name means something only to the
+scanner, like the image name does.
 
 Nothing else changes — no configuration, no test code. `ZapSecurityScanner.create(properties)` is
 the one place a non-Spring project names a product.

@@ -98,7 +98,9 @@ The CVE steps need the separate `bdd-cucumber-gherkin-lib-security-cve` module â
 | `I import the API definition {string} into the security scanner` | [Security Scan](Security-Scan#sentences) |
 | `I run the security scan for max. {int} minutes` | [Security Scan](Security-Scan#sentences) |
 | `I ensure that no security finding has a risk of {string} or higher` | [Security Scan](Security-Scan#sentences) |
+| `I store the security scan reports to the directory {string}` | [Security Scan](Security-Scan#sentences) |
 | `I store the security scan report to the file {string}` | [Security Scan](Security-Scan#sentences) |
+| `I store the security scan report with template {string} to the file {string}` | [Security Scan](Security-Scan#sentences) |
 | `I export the recorded security scan traffic to the file {string}` | [Security Scan](Security-Scan#sentences) |
 | `I make sure that the security scanner is stopped` | [Security Scan](Security-Scan#sentences) |
 | `I scan the dependencies for known vulnerabilities and fail on findings of severity {string} or higher` | [CVE Scan](CVE-Scan#sentences) |

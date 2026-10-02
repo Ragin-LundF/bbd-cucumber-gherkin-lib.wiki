@@ -7,6 +7,9 @@
 > and the `Unrecognized token 'ZAP'` failure is fixed — see [Changes in 3.11.0](#changes-in-3110).
 > **3.12.0:** the browser based scan rules are off by default — see [Changes in 3.12.0](#changes-in-3120).
 > **3.13.0:** `alerts.alert-filter` changes the risk of single alerts — see [Alert filters](#alert-filters).
+> **3.14.1 (breaking):** `report.templates` replaces `report.template` and `report.file-name`; the
+> default is the library's own `bdd-modern-plus` HTML plus `traditional-xml` — see [Reports](#reports)
+> and [Changes in 3.14.1](#changes-in-3141).
 
 Looking for known vulnerabilities in the **libraries** rather than in the running application? That
 is the [CVE Scan of the Dependencies](CVE-Scan), a separate module.
@@ -175,6 +178,12 @@ cucumbertest:
         report:
             # relative to the working directory of the test JVM, i.e. the module directory
             output-dir: build/reports/security
+            # optional, this is the default: the library's own report plus an XML for collecting the results
+            templates:
+                - template: bdd-modern-plus
+                  file-name: security-report.html
+                - template: traditional-xml
+                  file-name: security-report.xml
 ```
 
 See [Configuration — Base URL definition](Configuration#base-url-definition) and
@@ -268,13 +277,81 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `alerts.ignored-rule-ids` | *(empty)*                              | Scanner rule ids to ignore, e.g. ZAP `40042` = Spring Actuator Information Leak. Dropped by the gate and, since 3.11.0, left out of the report. |
 | `alerts.alert-filter`     | *(empty)*                              | ZAP global alert filters that change the risk of matching alerts — see [Alert filters](#alert-filters). Since 3.13.0. |
 | `alerts.min-confidence`   | `LOW`                                  | Findings below this confidence are dropped.                                                                                              |
-| `report.template`         | `traditional-html`                     | Report template.                                                                                                                         |
 | `report.title`            | `Security scan`                        | Report title.                                                                                                                            |
-| `report.output-dir`       | `.`                                    | Directory the report is written to, absolute or relative to the working directory. Set it in the profile; a system property of the same name overrides it. Without Spring, pass it to `ReportProperties`. |
-| `report.file-name`        | `security-report.html`                 | Report file name.                                                                                                                        |
+| `report.output-dir`       | `.`                                    | Directory the reports are written to, absolute or relative to the working directory. Set it in the profile; a system property of the same name overrides it. Without Spring, pass it to `ReportProperties`. |
+| `report.templates`        | `bdd-modern-plus` → `security-report.html`, `traditional-xml` → `security-report.xml` | Every report to write, each a `template` and a `file-name` — see [Reports](#reports). Since 3.14.1, replaces `report.template` and `report.file-name`. |
 | `recording.export`        | `true`                                 | Export the recorded traffic (HAR) after the run.                                                                                         |
 | `recording.export-path`   | `build/reports/security/recording.har` | Where the recording is written.                                                                                                          |
 | `recording.replay-from`   | *(unset)*                              | Host path of a previously exported recording — see [Replay mode](#replay-mode).                                                          |
+
+### Reports
+
+> **Added in 3.14.1.**
+
+`report.templates` lists every report written after the scan; each entry is a `template` and a
+`file-name` below `report.output-dir`. Any
+[ZAP report template](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/)
+works, plus the library's own one:
+
+| Template | Content |
+|----------|---------|
+| `bdd-modern-plus` | The library's own report. One self-contained HTML file built from ZAP's `traditional-json-plus`: counts per risk, an index of all alerts, and per alert the description, solution, references, CWE/WASC and every instance with its evidence, request and response. Embedded styles, no JavaScript — the instances fold away in `<details>`; long messages are cut at 20,000 characters. |
+| `traditional-xml` | For collecting the results of several projects, e.g. into a management summary. |
+| `traditional-html-plus`, `traditional-json-plus`, `sarif-json`, … | ZAP's own reports. |
+
+```yaml
+cucumbertest:
+    security:
+        report:
+            output-dir: build/reports/security
+            templates:
+                - template: bdd-modern-plus
+                  file-name: security-report.html
+                - template: traditional-xml
+                  file-name: security-report.xml
+                - template: traditional-html-plus
+                  file-name: security-report-zap.html
+```
+
+Without `templates` the two default reports are written: `bdd-modern-plus` as
+`security-report.html` and `traditional-xml` as `security-report.xml`. A blank `template` or
+`file-name` fails at start-up.
+
+A template that fails does not cost the others: every report is attempted, then the scan fails with
+the first error (the later ones are attached as suppressed exceptions).
+
+#### Jenkins
+
+Publish the HTML and archive the rest:
+
+```groovy
+// Jenkinsfile
+post {
+    always {
+        publishHTML(target: [
+            reportName : 'Security scan',
+            reportDir  : 'build/reports/security',
+            reportFiles: 'security-report.html',
+            keepAll    : true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: true
+        ])
+        archiveArtifacts artifacts: 'build/reports/security/*', allowEmptyArchive: true
+    }
+}
+```
+
+Jenkins serves published HTML with `style-src 'self'` by default, which drops embedded styles. The
+`bdd-modern-plus` report stays complete and readable without them — risks are words, the findings
+are plain tables and lists. For the styled view, allow inline styles for published reports (Script
+Console or `-D` on the controller):
+
+```groovy
+System.setProperty("hudson.model.DirectoryBrowserSupport.CSP",
+    "sandbox allow-same-origin; default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline';")
+```
+
+The report needs no JavaScript, so `script-src` stays closed.
 
 ### Alert filters
 
@@ -327,7 +404,7 @@ Risk and confidence levels, in order: `INFORMATIONAL` < `LOW` < `MEDIUM` < `HIGH
 ## Sentences
 
 The composite sentence covers the default case — export the recording, import the optional API
-definitions, scan, write the report and fail on findings:
+definitions, scan, write every report of `report.templates` and fail on findings:
 
 | Step | Purpose |
 |------|---------|
@@ -341,7 +418,9 @@ part:
 | `I import the API definition {string} into the security scanner` | Import one OpenAPI definition. Failures are logged and ignored. |
 | `I run the security scan for max. {int} minutes` | Scan every target and wait for the analysis to catch up. |
 | `I ensure that no security finding has a risk of {string} or higher` | The gate on its own. |
-| `I store the security scan report to the file {string}` | Write the report. |
+| `I store the security scan reports to the directory {string}` | Write every report of `report.templates` into the directory. Since 3.14.1. |
+| `I store the security scan report to the file {string}` | Write the first report of `report.templates`. |
+| `I store the security scan report with template {string} to the file {string}` | Write one report with any template, e.g. `traditional-html-plus` or `bdd-modern-plus`. Since 3.14.1. |
 | `I export the recorded security scan traffic to the file {string}` | Write the HAR recording. |
 | `I make sure that the security scanner is stopped` | Stop the container. |
 
@@ -356,7 +435,8 @@ Feature: Security scan
         Then I export the recorded security scan traffic to the file "build/reports/security/recording.har"
         And I import the API definition "http://host.testcontainers.internal:8080/v3/api-docs" into the security scanner
         And I run the security scan for max. 30 minutes
-        And I store the security scan report to the file "build/reports/security/security-report.html"
+        And I store the security scan reports to the directory "build/reports/security"
+        And I store the security scan report with template "sarif-json" to the file "build/reports/security/security-report.sarif.json"
         And I ensure that no security finding has a risk of "MEDIUM" or higher
         And I make sure that the security scanner is stopped
 ```
@@ -402,6 +482,11 @@ fun securityScanner(/* … */): SecurityScanner {
 The single `SecurityScanner` bean of the auto-configuration is declared
 `@ConditionalOnMissingBean(SecurityScanner::class)`, so yours wins and ZAP is never started. No
 feature file, tag, property, sentence, Gradle task or CI change is needed.
+
+Since 3.14.1 the scanner writes one report per call: `storeReport(template: String, destination: Path)`.
+The template name means something only to the scanner, just like the image name; the library's own
+`bdd-modern-plus` (`ReportProperties.OWN_HTML_TEMPLATE`) is rendered by `ZapSecurityScanner`, so
+another scanner decides itself what to do with it.
 
 Since 3.10.0 that is **one** bean: `ZapSecurityScanner.create(properties)` builds the container and
 the API client internally, so there are no `ZapContainer` and `ZapApiClient` beans left to override.
@@ -489,6 +574,47 @@ system properties are still required.
 (DOM Based), launches a browser. A REST API has no DOM to attack, and the scanner container logged
 `RedirectScript - Failed to configure ZAP extension on browser launch` while the rule tried to start
 one. `cucumbertest.security.scanner.browser-enabled: true` restores the previous behavior.
+
+## Changes in 3.14.1
+
+**Breaking: several reports, `report.templates` replaces `report.template` and `report.file-name`.**
+The scan writes a list of reports now, each with its own template and file name. Move the old two
+properties into one entry of `report.templates`:
+
+```yaml
+# before
+cucumbertest:
+    security:
+        report:
+            template: traditional-html-plus
+            file-name: security-report.html
+# after
+cucumbertest:
+    security:
+        report:
+            templates:
+                - template: traditional-html-plus
+                  file-name: security-report.html
+```
+
+A blank `template` or `file-name` fails at start-up. Without Spring:
+`ReportProperties(outputDir = …, templates = listOf(ReportTemplateProperties(template = …, fileName = …)))`
+— see [Security Scan without Cucumber](Security-Scan-Core#reports).
+
+**The default changes** from one `traditional-html` report to two: the library's own `bdd-modern-plus`
+HTML (`security-report.html`) and `traditional-xml` (`security-report.xml`). A CI job that publishes
+`security-report.html` keeps working and now shows the new report.
+
+**Own `SecurityScanner` implementations** have to take the template:
+`storeReport(template: String, destination: Path)` — see [Replacing the scanner](#replacing-the-scanner).
+
+**New:** the all-in-one HTML report `bdd-modern-plus` and the sentences
+`I store the security scan reports to the directory {string}` and
+`I store the security scan report with template {string} to the file {string}` — see
+[Reports](#reports) and [Sentences](#sentences). `I store the security scan report to the file {string}`
+writes the first entry of `report.templates`.
+
+The tag 3.14.0 holds the same changes; 3.14.1 only changes how the modules are published.
 
 ## Management port
 
