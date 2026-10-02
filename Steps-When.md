@@ -279,6 +279,8 @@ When executing an authorized form-data POST call to {string} with the fields
 
 The text fields are a key/value data table. The file stored as `FORM_FILE` is attached automatically if set.
 
+Since 3.12.0 an empty value cell is sent as an empty form field (`| comment | |`). An empty field name fails the step.
+
 ```gherkin
 Scenario: Upload a document with metadata (authorized)
   Given that the file "test-document.pdf" is stored as "FORM_FILE"

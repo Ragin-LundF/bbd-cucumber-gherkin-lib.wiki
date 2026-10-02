@@ -60,6 +60,8 @@ Given that the context contains the following 'key' and 'value' pairs
 
 Writes multiple key/value pairs in one step. The data table has no header row — each row is a key/value pair.
 
+Every cell needs a value. Since 3.12.0 an empty cell fails the step with a message that names the row, instead of a `NullPointerException`.
+
 ```gherkin
 Scenario: Build a nested URL from multiple context values
   Given that the context contains the following 'key' and 'value' pairs

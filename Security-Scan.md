@@ -5,6 +5,8 @@
 > **A project that uses the sentences needs no change** — see [The two modules](#the-two-modules).
 > **3.11.0:** the report directory comes from the profile, ignored rules are left out of the report,
 > and the `Unrecognized token 'ZAP'` failure is fixed — see [Changes in 3.11.0](#changes-in-3110).
+> **3.12.0:** the browser based scan rules are off by default — see [Changes in 3.12.0](#changes-in-3120).
+> **3.13.0:** `alerts.alert-filter` changes the risk of single alerts — see [Alert filters](#alert-filters).
 
 Looking for known vulnerabilities in the **libraries** rather than in the running application? That
 is the [CVE Scan of the Dependencies](CVE-Scan), a separate module.
@@ -29,12 +31,15 @@ writes names a product** — the profile, the tags, the properties and the Gherk
     * [4. Gradle task and runner](#4-gradle-task-and-runner)
     * [5. Scan feature file](#5-scan-feature-file)
 * [Configuration reference](#configuration-reference)
+    * [Alert filters](#alert-filters)
 * [Sentences](#sentences)
 * [Replay mode](#replay-mode)
 * [Replacing the scanner](#replacing-the-scanner)
 * [Architecture](#architecture)
 * [Upgrading from 3.9.0](#upgrading-from-390)
 * [Changes in 3.11.0](#changes-in-3110)
+* [Changes in 3.12.0](#changes-in-3120)
+* [Management port](#management-port)
 * [Notes and caveats](#notes-and-caveats)
 
 ## The two modules
@@ -159,6 +164,14 @@ cucumbertest:
         alerts:
             ignored-rule-ids:
                 - "40042"   # Spring Actuator Information Leak
+            # finer than ignored-rule-ids: same fields as the ZAP Automation Framework 'alertFilter' job
+            alert-filter:
+                - rule-id: "10038"              # CSP header not set - the actuator serves no HTML
+                  rule-name: Content Security Policy (CSP) Header Not Set
+                  new-risk: False Positive
+                  url: ".*/actuator/.*"
+                  url-regex: true
+                  methods: [GET]
         report:
             # relative to the working directory of the test JVM, i.e. the module directory
             output-dir: build/reports/security
@@ -167,6 +180,9 @@ cucumbertest:
 See [Configuration — Base URL definition](Configuration#base-url-definition) and
 [Multiple ports and services](Configuration#multiple-ports-and-services) for the `cucumbertest.server`
 part.
+
+> **`${management.server.port}` only works with a fixed management port.** With `RANDOM_PORT` the
+> placeholder resolves to `0` here. See [Management port](#management-port) for the simpler setup.
 
 ### 4. Gradle task and runner
 
@@ -241,6 +257,7 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `scanner.image`           | `zaproxy/zap-stable:latest`            | Scanner image. A floating tag keeps the rule set current but makes runs irreproducible — pin a version when a build has to be repeatable. |
 | `scanner.startup-timeout` | `5m`                                   | Container start-up timeout.                                                                                                              |
 | `scanner.plugins`         | *(empty)*                              | Scanner add-ons to install on start-up. Needs marketplace access from the build agent.                                                   |
+| `scanner.browser-enabled` | `false`                                | Let the scanner launch a headless browser for rules that need one (ZAP 40026, DOM based XSS). Off, because a REST API has no DOM. Since 3.12.0. |
 | `target.host`             | `host.testcontainers.internal`         | How the application is reachable **from inside** the container.                                                                          |
 | `target.port`             | *(the bound port)*                     | Primary port. When unset, the port the application actually bound is used.                                                               |
 | `target.exposed-ports`    | *(empty)*                              | All host ports that must be reachable from the container (public, intranet, applications).                                               |
@@ -249,6 +266,7 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `scan.recurse`            | `true`                                 | Attack the whole tree below a target, not just the exact URL.                                                                            |
 | `scan.in-scope-only`      | `false`                                | Also attack URLs the scanner does not consider part of a configured context.                                                             |
 | `alerts.ignored-rule-ids` | *(empty)*                              | Scanner rule ids to ignore, e.g. ZAP `40042` = Spring Actuator Information Leak. Dropped by the gate and, since 3.11.0, left out of the report. |
+| `alerts.alert-filter`     | *(empty)*                              | ZAP global alert filters that change the risk of matching alerts — see [Alert filters](#alert-filters). Since 3.13.0. |
 | `alerts.min-confidence`   | `LOW`                                  | Findings below this confidence are dropped.                                                                                              |
 | `report.template`         | `traditional-html`                     | Report template.                                                                                                                         |
 | `report.title`            | `Security scan`                        | Report title.                                                                                                                            |
@@ -257,6 +275,48 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `recording.export`        | `true`                                 | Export the recorded traffic (HAR) after the run.                                                                                         |
 | `recording.export-path`   | `build/reports/security/recording.har` | Where the recording is written.                                                                                                          |
 | `recording.replay-from`   | *(unset)*                              | Host path of a previously exported recording — see [Replay mode](#replay-mode).                                                          |
+
+### Alert filters
+
+> **Added in 3.13.0.**
+
+`alerts.ignored-rule-ids` drops a whole rule. `alerts.alert-filter` is finer: a filter can be limited
+to a url, parameter, attack, evidence or HTTP methods (each optionally as regex) and can set any
+risk. The fields are those of an `alertFilters` entry of the
+[ZAP Automation Framework `alertFilter` job](https://www.zaproxy.org/docs/desktop/addons/alert-filters/automation/),
+written in kebab-case, so a filter from a ZAP plan can be copied over:
+
+```yaml
+cucumbertest:
+    security:
+        alerts:
+            alert-filter:
+                - rule-id: "10038"   # CSP header not set - the actuator serves no HTML
+                  new-risk: False Positive
+                  url: ".*/actuator/.*"
+                  url-regex: true
+```
+
+| Field             | Description                                                     |
+|-------------------|-----------------------------------------------------------------|
+| `rule-id`         | Mandatory, the scan rule id or the alert reference.             |
+| `rule-name`       | Optional, the name of the rule. Only used in the log.           |
+| `new-risk`        | `False Positive` *(default)*, `Info`, `Low`, `Medium` or `High`. |
+| `url`             | Optional string to match against the alert url.                 |
+| `url-regex`       | `true` if `url` is a regex.                                     |
+| `parameter`       | Optional string to match against the alert parameter.           |
+| `parameter-regex` | `true` if `parameter` is a regex.                               |
+| `attack`          | Optional string to match against the alert attack.              |
+| `attack-regex`    | `true` if `attack` is a regex.                                  |
+| `evidence`        | Optional string to match against the alert evidence.            |
+| `evidence-regex`  | `true` if `evidence` is a regex.                                |
+| `methods`         | Optional list of HTTP methods.                                  |
+
+`context` is not supported: the scan creates no ZAP context, so every filter is global. The filters
+are registered right after ZAP started, before any traffic. The gate reads the alerts back from ZAP
+and therefore sees the new risk; a `False Positive` alert is dropped as long as
+`alerts.min-confidence` is above `INFORMATIONAL`. A filter that ZAP rejects **fails the start of the
+scan**, because a silently missing filter would change the verdict.
 
 The **time budget** and the **risk that fails the build** are deliberately *not* properties. Both are
 part of the Gherkin sentence, so a feature file states its own limits and no profile can silently
@@ -423,11 +483,36 @@ to `localhost:<port>` and answered with a 502 error page instead of JSON — typ
 the active scan. The ZAP API client is pinned to HTTP/1.1 now. The two `allowRestrictedHeaders`
 system properties are still required.
 
+## Changes in 3.12.0
+
+**The browser based scan rules are disabled by default.** ZAP rule `40026`, Cross Site Scripting
+(DOM Based), launches a browser. A REST API has no DOM to attack, and the scanner container logged
+`RedirectScript - Failed to configure ZAP extension on browser launch` while the rule tried to start
+one. `cucumbertest.security.scanner.browser-enabled: true` restores the previous behavior.
+
+## Management port
+
+When the actuator runs on its own port, the scan only exposes the application port to the scanner
+container, unless every port is listed in `cucumbertest.security.target.exposed-ports`. With
+`RANDOM_PORT`, placeholders like `${management.server.port}` resolve to `0` there, so they do not help.
+
+The simplest solution for the tests is to run the actuator on the application port:
+
+```yaml
+management:
+  server:
+    port: ${server.port}
+```
+
+Spring Boot then starts no separate management server, `/actuator/...` is answered by the
+application port and the scan covers it without any further configuration.
+
 ## Notes and caveats
 
 - Automated scanners produce false positives. Every finding has to be checked manually; use
-  `cucumbertest.security.alerts.ignored-rule-ids` for the ones you have assessed and accepted, with
-  a comment saying why. Ignored rules are dropped by the gate and left out of the report.
+  `cucumbertest.security.alerts.ignored-rule-ids` or a narrower
+  [`alerts.alert-filter`](#alert-filters) for the ones you have assessed and accepted, with a comment
+  saying why. Ignored rules are dropped by the gate and left out of the report.
 - A floating image tag means two builds of the same commit can report different findings.
 - The scan only covers what the proxy recorded. Growing the functional suite grows the attack
   surface.

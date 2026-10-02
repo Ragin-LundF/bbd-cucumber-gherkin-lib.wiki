@@ -18,6 +18,9 @@ Given that the following users and tokens are existing
 
 Registers a map of username → Bearer token for the scenario.
 
+Every cell needs a value. Since 3.12.0 an empty cell fails the step with a message that names the
+row, instead of a `NullPointerException`.
+
 After the map is registered, activate a user with:
 
 ```gherkin

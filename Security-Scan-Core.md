@@ -3,6 +3,8 @@
 > **Added in 3.10.0** — module `bdd-cucumber-gherkin-lib-security-core`.
 > **3.11.0:** pass the report directory to `ReportProperties` — this module reads no system
 > properties, see [Scan session](#scan-session).
+> **3.12.0:** the browser based scan rules are off by default (`ScannerProperties.browserEnabled`).
+> **3.13.0:** `AlertProperties.alertFilter` takes ZAP alert filters — see [Configuration](#configuration).
 
 The same DAST (dynamic application security testing) scan as [Security Scan (DAST)](Security-Scan),
 driven from a plain jUnit suite instead of from Cucumber.
@@ -173,9 +175,19 @@ deliberately lives with whoever creates the bean. Build it directly:
 val properties = SecurityScanProperties(
     enabled = true,
     target = TargetProperties(port = 8080, exposedPorts = listOf(8080, 8081)),
-    alerts = AlertProperties(ignoredRuleIds = setOf("40042"))
+    alerts = AlertProperties(
+        ignoredRuleIds = setOf("40042"),
+        // fields of the ZAP Automation Framework 'alertFilter' job
+        alertFilter = listOf(
+            AlertFilterProperties(ruleId = "10038", url = ".*/actuator/.*", urlRegex = true, methods = listOf("GET"))
+        )
+    )
 )
 ```
+
+The fields of `AlertFilterProperties` and how the gate treats a changed risk are described in
+[Security Scan — Alert filters](Security-Scan#alert-filters); the property names there are the
+kebab-case form of the constructor parameters.
 
 Every constructor carries `@JvmOverloads`, so Java gets a no-argument constructor and the trailing
 defaults:
@@ -272,7 +284,12 @@ Filtering on a single one would silently drop findings on the others.
   `alerts.ignored-rule-ids` for the ones you have assessed and accepted, with a comment saying why.
   Since 3.11.0 ignored rules are dropped by the gate **and** left out of the report (ZAP marks them
   as false positive through the `alertFilters` add-on, which `zap-stable` bundles; without it a
-  warning is logged and only the report still lists them).
+  warning is logged and only the report still lists them). Since 3.13.0 `alerts.alert-filter`
+  narrows this down to a url, parameter, attack, evidence or HTTP methods, or sets another risk;
+  its fields are those of the ZAP Automation Framework `alertFilter` job. A filter that ZAP rejects
+  fails the start of the scan.
+- Since 3.12.0 the browser based scan rules (ZAP `40026`, DOM based XSS) are disabled, because a
+  REST API has no DOM. `scanner.browser-enabled = true` restores the previous behavior.
 - Since 3.11.0 the ZAP API client is pinned to HTTP/1.1. Over HTTP/2 the `Host: zap` header got lost
   after the first call and the scan failed with `Unrecognized token 'ZAP'`.
 - A floating image tag means two builds of the same commit can report different findings. Pin

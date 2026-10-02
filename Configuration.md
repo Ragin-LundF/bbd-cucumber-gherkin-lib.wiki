@@ -19,6 +19,9 @@
 
 ## Support JUnit 5
 
+> **Since 3.12.0 (Cucumber 8) the jUnit Platform has to be 6.1 or later.** Spring Boot 4.1.x still
+> manages 6.0.x — see [Installation — jUnit 6.1 and Cucumber 8](Installation#junit-61-and-cucumber-8).
+
 Example:
 ```kotlin
 package com.ragin.bdd.cucumbertests
@@ -480,6 +483,17 @@ scanner cannot reach the application.
 
 The report directory is set in the profile (`cucumbertest.security.report.output-dir`); a system
 property of the same name overrides it.
+
+Accepted findings are dropped with `cucumbertest.security.alerts.ignored-rule-ids` (a whole rule) or,
+since 3.13.0, with `cucumbertest.security.alerts.alert-filter` (a rule limited to a url, parameter,
+attack, evidence or HTTP methods, with any new risk) — see
+[Security Scan — Alert filters](Security-Scan#alert-filters).
+
+When the actuator runs on its own [management port](#multiple-ports-and-services), the scanner only
+reaches it if that port is listed in `target.exposed-ports`; with `RANDOM_PORT` a
+`${management.server.port}` placeholder resolves to `0` there. Running the actuator on the
+application port (`management.server.port: ${server.port}`) avoids this — see
+[Security Scan — Management port](Security-Scan#management-port).
 
 The full property table, the runner and Gradle setup, the sentences and the replay mode are on
 [Security Scan (DAST)](Security-Scan).

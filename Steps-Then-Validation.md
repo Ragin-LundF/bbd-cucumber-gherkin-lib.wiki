@@ -211,6 +211,9 @@ Then I ensure that the body of the response contains the following fields and va
 
 The first column is the field path, the second is the expected value. No header row is needed.
 
+Every cell needs a value — use `@bdd_lib_not_exist` (see below) to assert that a field is absent. Since 3.12.0 an
+empty cell fails the step with a message that names the row, instead of a `NullPointerException`.
+
 ```gherkin
 Scenario: Validate multiple fields
   When executing an authorized GET call to "/api/v1/users/123"
