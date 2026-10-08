@@ -7,6 +7,10 @@
 > **3.13.0:** `AlertProperties.alertFilter` takes ZAP alert filters — see [Configuration](#configuration).
 > **3.14.1 (breaking):** `ReportProperties.templates` replaces `template` and `fileName`, and
 > `SecurityScanner.storeReport` takes the template — see [Reports](#reports).
+> **3.15.0:** `ReportProperties.includeSuppressedAlerts` lists the suppressed alerts in the reports;
+> ZAP's database recovery log is off by default (`ScannerProperties.databaseRecoveryLog`).
+> **3.16.0:** `ScannerProperties.maxRequestBodySize`, `maxResponseBodySize` and `containerLogMaxSize`
+> cap what ZAP writes to disk — see [Security Scan — Disk usage](Security-Scan#disk-usage).
 
 The same DAST (dynamic application security testing) scan as [Security Scan (DAST)](Security-Scan),
 driven from a plain jUnit suite instead of from Cucumber.
@@ -190,6 +194,16 @@ val properties = SecurityScanProperties(
         alertFilter = listOf(
             AlertFilterProperties(ruleId = "10038", url = ".*/actuator/.*", urlRegex = true, methods = listOf("GET"))
         )
+    ),
+    // also list the suppressed alerts in the reports; the gate ignores them either way
+    report = ReportProperties(includeSuppressedAlerts = true),
+    // ZAP's session recovery log is off by default; true restores ZAP's own default.
+    // The body sizes (bytes) and the Docker log cap are optional, see Security Scan - Disk usage
+    scanner = ScannerProperties(
+        databaseRecoveryLog = false,
+        maxRequestBodySize = 65536,
+        maxResponseBodySize = 65536,
+        containerLogMaxSize = "50m"
     )
 )
 ```
@@ -268,6 +282,8 @@ val report = ReportProperties(
   ZAP any of its [report templates](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/).
 - The default is `bdd-modern-plus` → `security-report.html` plus `traditional-xml` → `security-report.xml`.
 - A blank `template` or `fileName` fails in the constructor.
+- `includeSuppressedAlerts = true` (since 3.15.0) also lists the alerts that the alert filters or
+  ignored rules marked as false positive, in every report; the gate ignores them either way.
 - `scanAndVerify` and `storeReports()` attempt every report, then rethrow the first failure with the
   later ones attached as suppressed.
 
@@ -341,7 +357,8 @@ Filtering on a single one would silently drop findings on the others.
   warning is logged and only the report still lists them). Since 3.13.0 `alerts.alert-filter`
   narrows this down to a url, parameter, attack, evidence or HTTP methods, or sets another risk;
   its fields are those of the ZAP Automation Framework `alertFilter` job. A filter that ZAP rejects
-  fails the start of the scan.
+  fails the start of the scan. Since 3.15.0 `ReportProperties.includeSuppressedAlerts` lists the
+  suppressed alerts in the reports for a review.
 - Since 3.12.0 the browser based scan rules (ZAP `40026`, DOM based XSS) are disabled, because a
   REST API has no DOM. `scanner.browser-enabled = true` restores the previous behavior.
 - Since 3.11.0 the ZAP API client is pinned to HTTP/1.1. Over HTTP/2 the `Host: zap` header got lost

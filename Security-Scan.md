@@ -10,6 +10,9 @@
 > **3.14.1 (breaking):** `report.templates` replaces `report.template` and `report.file-name`; the
 > default is the library's own `bdd-modern-plus` HTML plus `traditional-xml` — see [Reports](#reports)
 > and [Changes in 3.14.1](#changes-in-3141).
+> **3.15.0:** `report.include-suppressed-alerts` lists the suppressed alerts in the reports; ZAP's
+> database recovery log is off by default — see [Changes in 3.15.0](#changes-in-3150).
+> **3.16.0:** three opt-in `scanner` properties cap what ZAP writes to disk — see [Disk usage](#disk-usage).
 
 Looking for known vulnerabilities in the **libraries** rather than in the running application? That
 is the [CVE Scan of the Dependencies](CVE-Scan), a separate module.
@@ -34,6 +37,7 @@ writes names a product** — the profile, the tags, the properties and the Gherk
     * [4. Gradle task and runner](#4-gradle-task-and-runner)
     * [5. Scan feature file](#5-scan-feature-file)
 * [Configuration reference](#configuration-reference)
+    * [Reports](#reports)
     * [Alert filters](#alert-filters)
 * [Sentences](#sentences)
 * [Replay mode](#replay-mode)
@@ -42,6 +46,9 @@ writes names a product** — the profile, the tags, the properties and the Gherk
 * [Upgrading from 3.9.0](#upgrading-from-390)
 * [Changes in 3.11.0](#changes-in-3110)
 * [Changes in 3.12.0](#changes-in-3120)
+* [Changes in 3.14.1](#changes-in-3141)
+* [Changes in 3.15.0](#changes-in-3150)
+* [Disk usage](#disk-usage)
 * [Management port](#management-port)
 * [Notes and caveats](#notes-and-caveats)
 
@@ -178,6 +185,8 @@ cucumbertest:
         report:
             # relative to the working directory of the test JVM, i.e. the module directory
             output-dir: build/reports/security
+            # optional: also list what the alert filters and ignored rules marked as false positive
+            include-suppressed-alerts: true
             # optional, this is the default: the library's own report plus an XML for collecting the results
             templates:
                 - template: bdd-modern-plus
@@ -267,6 +276,10 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `scanner.startup-timeout` | `5m`                                   | Container start-up timeout.                                                                                                              |
 | `scanner.plugins`         | *(empty)*                              | Scanner add-ons to install on start-up. Needs marketplace access from the build agent.                                                   |
 | `scanner.browser-enabled` | `false`                                | Let the scanner launch a headless browser for rules that need one (ZAP 40026, DOM based XSS). Off, because a REST API has no DOM. Since 3.12.0. |
+| `scanner.database-recovery-log` | `false`                          | Let ZAP write the recovery log of its session database (`database.recoverylog`). Off, because the container is thrown away after the run; `true` restores ZAP's default. Since 3.15.0. |
+| `scanner.max-request-body-size` | *(ZAP: 16 MB)*                   | Largest request body in bytes ZAP stores in its session database (`database.request.bodysize`). Longer bodies are cut off in storage, so passive rules and reports only see the stored part — see [Disk usage](#disk-usage). Since 3.16.0. |
+| `scanner.max-response-body-size` | *(ZAP: 16 MB)*                  | Like `scanner.max-request-body-size`, for response bodies (`database.response.bodysize`). Since 3.16.0. |
+| `scanner.container-log-max-size` | *(unset)*                       | Cap the log Docker keeps of ZAP's console output, e.g. `50m`. The test log still gets the full output. Since 3.16.0. |
 | `target.host`             | `host.testcontainers.internal`         | How the application is reachable **from inside** the container.                                                                          |
 | `target.port`             | *(the bound port)*                     | Primary port. When unset, the port the application actually bound is used.                                                               |
 | `target.exposed-ports`    | *(empty)*                              | All host ports that must be reachable from the container (public, intranet, applications).                                               |
@@ -274,12 +287,13 @@ All properties are optional. Prefix: `cucumbertest.security`.
 | `scan.poll-interval`      | `10s`                                  | How often scan progress is polled.                                                                                                       |
 | `scan.recurse`            | `true`                                 | Attack the whole tree below a target, not just the exact URL.                                                                            |
 | `scan.in-scope-only`      | `false`                                | Also attack URLs the scanner does not consider part of a configured context.                                                             |
-| `alerts.ignored-rule-ids` | *(empty)*                              | Scanner rule ids to ignore, e.g. ZAP `40042` = Spring Actuator Information Leak. Dropped by the gate and, since 3.11.0, left out of the report. |
+| `alerts.ignored-rule-ids` | *(empty)*                              | Scanner rule ids to ignore, e.g. ZAP `40042` = Spring Actuator Information Leak. Dropped by the gate and, since 3.11.0, left out of the report unless `report.include-suppressed-alerts` is set. |
 | `alerts.alert-filter`     | *(empty)*                              | ZAP global alert filters that change the risk of matching alerts — see [Alert filters](#alert-filters). Since 3.13.0. |
 | `alerts.min-confidence`   | `LOW`                                  | Findings below this confidence are dropped.                                                                                              |
 | `report.title`            | `Security scan`                        | Report title.                                                                                                                            |
 | `report.output-dir`       | `.`                                    | Directory the reports are written to, absolute or relative to the working directory. Set it in the profile; a system property of the same name overrides it. Without Spring, pass it to `ReportProperties`. |
 | `report.templates`        | `bdd-modern-plus` → `security-report.html`, `traditional-xml` → `security-report.xml` | Every report to write, each a `template` and a `file-name` — see [Reports](#reports). Since 3.14.1, replaces `report.template` and `report.file-name`. |
+| `report.include-suppressed-alerts` | `false`                         | Also list the alerts marked as false positive by `alerts.alert-filter` or `alerts.ignored-rule-ids`, in every report. The gate ignores them either way. Since 3.15.0. |
 | `recording.export`        | `true`                                 | Export the recorded traffic (HAR) after the run.                                                                                         |
 | `recording.export-path`   | `build/reports/security/recording.har` | Where the recording is written.                                                                                                          |
 | `recording.replay-from`   | *(unset)*                              | Host path of a previously exported recording — see [Replay mode](#replay-mode).                                                          |
@@ -319,6 +333,14 @@ Without `templates` the two default reports are written: `bdd-modern-plus` as
 
 A template that fails does not cost the others: every report is attempted, then the scan fails with
 the first error (the later ones are attached as suppressed exceptions).
+
+**Suppressed alerts** (since 3.15.0) — marked as false positive by an `alerts.alert-filter` with
+`new-risk: False Positive` or by `alerts.ignored-rule-ids` — are left out of every report by default.
+`report.include-suppressed-alerts: true` lists them, so a review can see what was suppressed. An
+alert filter with another `new-risk` suppresses nothing: those alerts are always reported at their
+new risk. ZAP's own templates then show them with the confidence `False Positive`; `bdd-modern-plus`
+puts them into a section *Suppressed alerts* after the findings and leaves them out of the counts
+per risk. The gate is not affected: it drops false positives either way.
 
 #### Jenkins
 
@@ -392,7 +414,8 @@ cucumbertest:
 `context` is not supported: the scan creates no ZAP context, so every filter is global. The filters
 are registered right after ZAP started, before any traffic. The gate reads the alerts back from ZAP
 and therefore sees the new risk; a `False Positive` alert is dropped as long as
-`alerts.min-confidence` is above `INFORMATIONAL`. A filter that ZAP rejects **fails the start of the
+`alerts.min-confidence` is above `INFORMATIONAL`, and appears in the reports only with
+`report.include-suppressed-alerts: true`. A filter that ZAP rejects **fails the start of the
 scan**, because a silently missing filter would change the verdict.
 
 The **time budget** and the **risk that fails the build** are deliberately *not* properties. Both are
@@ -616,6 +639,63 @@ writes the first entry of `report.templates`.
 
 The tag 3.14.0 holds the same changes; 3.14.1 only changes how the modules are published.
 
+## Changes in 3.15.0
+
+**ZAP's database recovery log is off by default.** ZAP keeps its session in a database and writes a
+recovery log for it. The scanner container is thrown away after the run, so the log only costs disk
+I/O and scan time. The scan now starts ZAP with `-config database.recoverylog=false`;
+`cucumbertest.security.scanner.database-recovery-log: true` restores ZAP's own behavior. Without
+Spring: `ScannerProperties(databaseRecoveryLog = true)`.
+
+**New: suppressed alerts in the reports.** `cucumbertest.security.report.include-suppressed-alerts: true`
+lists the alerts that `alerts.alert-filter` or `alerts.ignored-rule-ids` marked as false positive —
+see [Reports](#reports). The default `false` keeps the reports as they were, and the gate is not
+affected. Without Spring: `ReportProperties(includeSuppressedAlerts = true)`.
+
+## Disk usage
+
+> **Added in 3.16.0.**
+
+The image aside, ZAP's disk usage comes from what it records while the suite runs. In some
+environments this took several GB. All of it lives in the container, which takes up space on the
+Docker host, and disappears when the container is removed:
+
+- **Session database** (`/home/zap/.ZAP/session`). Usually the biggest part. ZAP stores every
+  request and response the functional scenarios send through the proxy, plus every attack message
+  that raised an alert, each with a body of up to 16 MB. The database never shrinks while ZAP runs.
+  Uploads, file downloads and large JSON lists grow it fastest.
+- **Alert instances.** ZAP stores one message per alert instance and does not limit the alerts per
+  rule, so many endpoints with the same finding multiply the database.
+- **Console output.** Docker keeps a copy of everything ZAP prints, with no limit by default.
+- **Recording and reports.** `recording.har` and the JSON report the HTML report is rendered from
+  hold full bodies as well, so they grow with the database.
+
+To see which part dominates, run these just before the scan finishes:
+
+```shell
+docker exec <zap-container> du -ah /home/zap/.ZAP | sort -h | tail -20
+ls -lh "$(docker inspect --format '{{.LogPath}}' <zap-container>)"
+```
+
+Everything below is off by default:
+
+```yaml
+cucumbertest:
+    security:
+        scanner:
+            # store at most 64 KB of each body; passive rules and reports only see that part
+            max-request-body-size: 65536
+            max-response-body-size: 65536
+            # cap Docker's copy of the console output
+            container-log-max-size: 50m
+```
+
+Without Spring: `ScannerProperties(maxRequestBodySize = …, maxResponseBodySize = …, containerLogMaxSize = …)`.
+
+ZAP's `database.recoverylog` is already off since 3.15.0 (see `scanner.database-recovery-log`).
+During an active scan, ZAP does not store the attack messages that raised nothing, because
+`scanner.persistTemporaryMessages` is off in daemon mode.
+
 ## Management port
 
 When the actuator runs on its own port, the scan only exposes the application port to the scanner
@@ -638,7 +718,8 @@ application port and the scan covers it without any further configuration.
 - Automated scanners produce false positives. Every finding has to be checked manually; use
   `cucumbertest.security.alerts.ignored-rule-ids` or a narrower
   [`alerts.alert-filter`](#alert-filters) for the ones you have assessed and accepted, with a comment
-  saying why. Ignored rules are dropped by the gate and left out of the report.
+  saying why. Ignored rules are dropped by the gate and left out of the report, unless
+  `report.include-suppressed-alerts` lists them for a review.
 - A floating image tag means two builds of the same commit can report different findings.
 - The scan only covers what the proxy recorded. Growing the functional suite grows the attack
   surface.

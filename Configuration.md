@@ -489,7 +489,13 @@ every report to write (default: the library's own `bdd-modern-plus` HTML and `tr
 Accepted findings are dropped with `cucumbertest.security.alerts.ignored-rule-ids` (a whole rule) or,
 since 3.13.0, with `cucumbertest.security.alerts.alert-filter` (a rule limited to a url, parameter,
 attack, evidence or HTTP methods, with any new risk) — see
-[Security Scan — Alert filters](Security-Scan#alert-filters).
+[Security Scan — Alert filters](Security-Scan#alert-filters). Since 3.15.0
+`cucumbertest.security.report.include-suppressed-alerts: true` still lists them in the reports for a
+review.
+
+ZAP records every message of the run in its session database, which can grow to several GB. Since
+3.16.0 `cucumbertest.security.scanner.max-request-body-size`, `max-response-body-size` and
+`container-log-max-size` cap it — see [Security Scan — Disk usage](Security-Scan#disk-usage).
 
 When the actuator runs on its own [management port](#multiple-ports-and-services), the scanner only
 reaches it if that port is listed in `target.exposed-ports`; with `RANDOM_PORT` a
