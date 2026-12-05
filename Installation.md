@@ -4,7 +4,8 @@ The library is published to Maven Central under `io.github.ragin-lundf`.
 
 Check the [latest version](https://central.sonatype.com/artifact/io.github.ragin-lundf/bdd-cucumber-gherkin-lib) before pinning.
 
-> **Since 3.12.0 jUnit 6.1 or later is required** — see [jUnit 6.1 and Cucumber 8](#junit-61-and-cucumber-8).
+> **Since 4.0.0 Spring Boot 4.2 or later is required** — see [Upgrading from 3.x to 4.0.0](#upgrading-from-3x-to-400).
+> jUnit 6.1 or later is required since 3.12.0; Spring Boot 4.2 manages it — see [jUnit 6.1 and Cucumber 8](#junit-61-and-cucumber-8).
 
 ## Single artifact
 
@@ -151,10 +152,11 @@ Since 3.12.0 the library is built on Cucumber 8.
 
 ### jUnit 6.1 is required
 
-Cucumber 8 is built against jUnit 6.1 (e.g. `ParallelHierarchicalTestExecutorServiceFactory`), but
-Spring Boot 4.1.x still manages jUnit 6.0.x. With the managed version the Cucumber engine fails when
-the test run starts. The version override of this library is not published, so **every consuming
-project has to raise the jUnit version itself** until Spring Boot manages 6.1 or later:
+Cucumber 8 is built against jUnit 6.1 (e.g. `ParallelHierarchicalTestExecutorServiceFactory`).
+Spring Boot 4.2 (required since 4.0.0) manages jUnit 6.1.3, so nothing has to be done with 4.0.0.
+
+With 3.12.0 to 3.18.0 on Spring Boot 4.1.x, which still manages jUnit 6.0.x, the Cucumber engine
+fails when the test run starts, so the project has to raise the jUnit version itself:
 
 ```groovy
 // build.gradle, with the io.spring.dependency-management plugin
@@ -196,11 +198,78 @@ the glue configuration. Kotlin can generate classes that the JVM rejects there, 
 whole run with `IncompatibleClassChangeError: ... disagree on InnerClasses attribute`. A known
 trigger is a reified inline function that creates an anonymous object inside a lambda, e.g.
 `runCatching { restTemplate.exchange<String>(...) }`. The library glue no longer does this. Own glue
-classes of a project can hit the same error; use the non-reified variant there, e.g.
-`restTemplate.exchange(url, method, entity, String::class.java)`.
+classes of a project can hit the same error; use a non-reified variant there, e.g. the
+`exchange(httpMethod = ..., url = ..., headers = ..., body = ...)` of `BaseRESTExecutionGlue` (since 4.0.0).
 
 ## Upgrading
 
 > **Note:** If you subclass the library's glue or hook classes, check the
 > [CHANGELOG](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/blob/main/CHANGELOG.md) before
 > upgrading.
+
+### Upgrading from 3.x to 4.0.0
+
+4.0.0 requires **Spring Boot 4.2** or later. Spring Boot 4.2 deprecated `TestRestTemplate` (removal in
+4.4) and Spring Framework 7.1 deprecated `RestTemplate` with its error handlers, so the library sends
+its HTTP requests with Spring's `RestClient` now. **Feature files, step sentences and the
+`cucumberTest.*` configuration are unchanged.**
+
+1. **Raise Spring Boot to 4.2.0 or later.** It manages jUnit 6.1, so a jUnit version override added
+   for 3.12.0 can be removed.
+2. **Remove `@AutoConfigureTestRestTemplate`** from the `@CucumberContextConfiguration` class
+   (recommended). The library registers its REST client (`BddRestClient`) by auto-configuration.
+   Keeping the annotation does no harm until Spring Boot 4.4, but the library does not use it. If your
+   own code no longer uses `org.springframework.boot:spring-boot-resttestclient`, drop that dependency
+   too.
+
+   ```kotlin
+   @CucumberContextConfiguration
+   @ContextConfiguration(classes = [Application::class, BddJsonUtils::class], loader = SpringBootContextLoader::class)
+   @ConfigurationPropertiesScan("com.ragin.bdd.cucumber.config")
+   @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+   // @AutoConfigureTestRestTemplate   <- remove
+   class CreateContextHooks {
+       @Before
+       fun springDummyForConfiguration() = Unit
+   }
+   ```
+
+Nothing else is needed for the standard setup. The rest only applies if you extend the library.
+
+#### Custom glue classes that extend the REST glue
+
+Relevant if you extend `BaseRESTExecutionGlue`, `WhenRESTExecutionGlue` or `WhenRESTManipulationGlue`:
+
+| 3.x | 4.0.0 |
+|-----|-------|
+| constructor parameter `restTemplate: TestRestTemplate` | `restClient: BddRestClient` (`com.ragin.bdd.cucumber.rest.httpclient`) |
+| property `restTemplate` | `restClient`; the Spring `RestClient` itself is `restClient.client` |
+| `restTemplate.restTemplate.requestFactory = ...` | `restClient.rebuild()` (new client with the current proxy/SSL settings) |
+| `restTemplate.exchange(url, method, HttpEntity(body, headers), String::class.java)` | `exchange(httpMethod = method, url = url, headers = headers, body = body)` |
+| protected property `clientHttpRequestFactory` | removed; use `ClientHttpRequestFactory(bddProperties).createRequestFactory()` if needed |
+
+```kotlin
+// 3.x
+class MyGlue(jsonUtils: BddJsonUtils, bddProperties: BddProperties, restTemplate: TestRestTemplate) :
+    BaseRESTExecutionGlue(jsonUtils = jsonUtils, bddProperties = bddProperties, restTemplate = restTemplate)
+
+// 4.0.0
+class MyGlue(jsonUtils: BddJsonUtils, bddProperties: BddProperties, restClient: BddRestClient) :
+    BaseRESTExecutionGlue(jsonUtils = jsonUtils, bddProperties = bddProperties, restClient = restClient)
+```
+
+`exchange(...)` returns the response with any status as a `ResponseEntity<String>`. A 4xx or 5xx no
+longer throws `HttpServerErrorException`; the steps check the status.
+
+#### Custom `SecurityScanHooks`
+
+If you extend or construct `SecurityScanHooks` yourself: the parameters `bddProperties: BddProperties`
+and `restTemplate: TestRestTemplate` are replaced by `restClient: BddRestClient`.
+
+#### Replacing the HTTP client
+
+To customize the client (interceptors, message converters, ...), define your own bean of type
+`BddRestClient`. The library's bean is only created when none exists.
+
+The full guide is in
+[MIGRATION.md](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/blob/main/MIGRATION.md).

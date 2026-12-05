@@ -25,9 +25,9 @@ dependencies {
 
 Check the [latest version on Maven Central](https://central.sonatype.com/artifact/io.github.ragin-lundf/bdd-cucumber-gherkin-lib).
 
-> **jUnit 6.1 or later is required (since 3.12.0).** Spring Boot 4.1.x still manages jUnit 6.0.x, so
-> raise the version in your build, e.g. `ext["junit-jupiter.version"] = "6.1.3"` with the
-> `io.spring.dependency-management` plugin. Details: [Installation — jUnit 6.1 and Cucumber 8](Installation#junit-61-and-cucumber-8).
+> **Spring Boot 4.2 or later is required (since 4.0.0).** The library brings its own REST client, so
+> no `@AutoConfigureTestRestTemplate` is needed. Upgrading from 3.x: see
+> [Installation — Upgrading from 3.x to 4.0.0](Installation#upgrading-from-3x-to-400).
 
 ## 2. Create a JUnit 5 runner
 

@@ -19,8 +19,8 @@
 
 ## Support JUnit 5
 
-> **Since 3.12.0 (Cucumber 8) the jUnit Platform has to be 6.1 or later.** Spring Boot 4.1.x still
-> manages 6.0.x — see [Installation — jUnit 6.1 and Cucumber 8](Installation#junit-61-and-cucumber-8).
+> **Since 3.12.0 (Cucumber 8) the jUnit Platform has to be 6.1 or later.** Spring Boot 4.2, required
+> since 4.0.0, manages it — see [Installation — jUnit 6.1 and Cucumber 8](Installation#junit-61-and-cucumber-8).
 
 Example:
 ```kotlin
