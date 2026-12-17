@@ -191,4 +191,4 @@ class MyGlue(
 Every method is a no-op when no scenario is running, so reporting can never fail a test.
 
 To build a URL for a service the same way the `When` steps do, use
-`BaseRESTExecutionGlue.targetUrlFor(path)` — see [Multiple ports and services](Configuration#multiple-ports-and-services).
+`BaseRESTExecutionGlue.targetUrlFor(path)` — see [Multiple ports and services](Configuration-Services#multiple-ports-and-services).

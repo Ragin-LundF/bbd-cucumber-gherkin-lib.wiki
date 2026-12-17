@@ -5,6 +5,7 @@
 * [Poll Until HTTP Code Matches](#poll-until-http-code-matches)
 * [Poll Until HTTP Code and Body Match (JSON file)](#poll-until-http-code-and-body-match-json-file)
 * [Poll Until HTTP Code and Body Match (inline JSON)](#poll-until-http-code-and-body-match-inline-json)
+* [Poll from your own glue](#poll-from-your-own-glue)
 
 
 ---
@@ -13,7 +14,7 @@
 
 Polling steps call an endpoint repeatedly until the expected HTTP status code (and optionally response body) is received, or until the configured retry limit is exhausted.
 
-Use polling instead of `Then I wait for {int} ms` ([Then — Timing](Steps-Then-Time#wait-for-processing)) when the endpoint gives an observable signal that processing is complete — poll until the signal appears rather than sleeping for a fixed time.
+Use polling instead of `Then I wait for {long} ms` ([Then — Timing](Steps-Then-Time#wait-for-processing)) when the endpoint gives an observable signal that processing is complete — poll until the signal appears rather than sleeping for a fixed time.
 
 The polling configuration resets before each scenario. The URL and body must be set with `Given` steps before the polling `When` step runs.
 
@@ -86,6 +87,9 @@ Scenario: Wait for a background deletion to complete
 
 ## Poll Until HTTP Code and Body Match (JSON file)
 
+> Expected bodies may contain `${KEY}` context placeholders, see
+> [Context placeholders in strings](Concepts#context-placeholders-in-strings).
+
 Polls until both the response code and the response body match. The expected body is loaded from a file.
 
 **Authorized:**
@@ -129,6 +133,9 @@ See [JSON-Unit](JSON-Unit) for available matchers in the expected file.
 
 ## Poll Until HTTP Code and Body Match (inline JSON)
 
+> Expected bodies may contain `${KEY}` context placeholders, see
+> [Context placeholders in strings](Concepts#context-placeholders-in-strings).
+
 Polls until both the response code and the response body match an inline JSON doc-string.
 
 **Authorized:**
@@ -169,3 +176,42 @@ Scenario: Public endpoint — wait for READY state
 ```
 
 Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/polling/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/polling/)
+
+
+---
+
+## Poll from your own glue
+
+> **Added in 4.1.0.**
+
+Own glue on top of `BaseRESTExecutionGlue` (see [Extending](Extending#own-glue-on-top-of-the-rest-glue))
+can poll through the protected function:
+
+```kotlin
+protected final fun executePollRequestUntilResponseIsEqual(
+    httpMethod: HttpMethod,
+    authorized: Boolean,
+    expectedStatusCode: Int,
+    expectedBody: String? = null
+)
+```
+
+It sends the prepared request (path from `uriPath`, body from `editableBody`) until the status code and,
+if given, the body match. It uses the polling configuration of the scenario, so the sentences of
+[Configure Polling](#configure-polling) are needed — it fails if the number of polls is not set.
+Do not declare an own function with this name.
+
+```kotlin
+@When("I wait until the order is shipped")
+fun waitUntilShipped() {
+    executePollRequestUntilResponseIsEqual(
+        httpMethod = HttpMethod.GET,
+        authorized = true,
+        expectedStatusCode = 200,
+        expectedBody = """{"status": "SHIPPED"}"""
+    )
+}
+```
+
+Without a glue base class, use `RestExecutor.poll(...)` — see
+[Using the REST core without subclassing](Extending#using-the-rest-core-without-subclassing).

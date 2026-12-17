@@ -9,7 +9,7 @@
 ## Wait for Processing
 
 ```gherkin
-Then I wait for {int} ms
+Then I wait for {long} ms
 ```
 
 Pauses execution for the given number of milliseconds before continuing to the next step.

@@ -1,16 +1,22 @@
 # Security Scan without Cucumber
 
-> **Added in 3.10.0** — module `bdd-cucumber-gherkin-lib-security-core`.
-> **3.11.0:** pass the report directory to `ReportProperties` — this module reads no system
-> properties, see [Scan session](#scan-session).
-> **3.12.0:** the browser based scan rules are off by default (`ScannerProperties.browserEnabled`).
-> **3.13.0:** `AlertProperties.alertFilter` takes ZAP alert filters — see [Configuration](#configuration).
-> **3.14.1 (breaking):** `ReportProperties.templates` replaces `template` and `fileName`, and
-> `SecurityScanner.storeReport` takes the template — see [Reports](#reports).
-> **3.15.0:** `ReportProperties.includeSuppressedAlerts` lists the suppressed alerts in the reports;
-> ZAP's database recovery log is off by default (`ScannerProperties.databaseRecoveryLog`).
 > **3.16.0:** `ScannerProperties.maxRequestBodySize`, `maxResponseBodySize` and `containerLogMaxSize`
 > cap what ZAP writes to disk — see [Security Scan — Disk usage](Security-Scan#disk-usage).
+>
+> **3.15.0:** `ReportProperties.includeSuppressedAlerts` lists the suppressed alerts in the reports;
+> ZAP's database recovery log is off by default (`ScannerProperties.databaseRecoveryLog`).
+>
+> **3.14.1 (breaking):** `ReportProperties.templates` replaces `template` and `fileName`, and
+> `SecurityScanner.storeReport` takes the template — see [Reports](#reports).
+>
+> **3.13.0:** `AlertProperties.alertFilter` takes ZAP alert filters — see [Configuration](#configuration).
+>
+> **3.12.0:** the browser based scan rules are off by default (`ScannerProperties.browserEnabled`).
+>
+> **3.11.0:** pass the report directory to `ReportProperties` — this module reads no system
+> properties, see [Scan session](#scan-session).
+>
+> **Added in 3.10.0** — module `bdd-cucumber-gherkin-lib-security-core`.
 
 The same DAST (dynamic application security testing) scan as [Security Scan (DAST)](Security-Scan),
 driven from a plain jUnit suite instead of from Cucumber.

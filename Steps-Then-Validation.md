@@ -49,6 +49,9 @@ Scenario: Unauthenticated returns 401
 
 ## Validate Response Body with JSON File
 
+> Expected bodies may contain `${KEY}` context placeholders, see
+> [Context placeholders in strings](Concepts#context-placeholders-in-strings).
+
 ```gherkin
 Then I ensure that the body of the response is equal to the file {string}
 ```
@@ -89,6 +92,9 @@ See [JSON-Unit](JSON-Unit) for all available matchers including UUID, date, IBAN
 ---
 
 ## Validate Response Body with Inline JSON
+
+> Expected bodies may contain `${KEY}` context placeholders, see
+> [Context placeholders in strings](Concepts#context-placeholders-in-strings).
 
 ```gherkin
 Then I ensure that the body of the response is equal to

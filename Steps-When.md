@@ -8,10 +8,11 @@
 * [Direct URL (no body)](#direct-url-no-body)
 * [Dynamic URI elements](#dynamic-uri-elements)
 * [Form-data POST](#form-data-post)
+* [URL-encoded POST](#url-encoded-post)
 * [Polling](#polling)
 
 URL paths can be shortened by setting a base path with [Given — Request Setup](Steps-Given#set-base-path-for-urls) before the `When` step.
-When the application runs more than one web server, the path also decides which one the call goes to — see [Multiple ports and services](Configuration#multiple-ports-and-services).
+When the application runs more than one web server, the path also decides which one the call goes to — see [Multiple ports and services](Configuration-Services#multiple-ports-and-services).
 
 
 ## HTTP Methods
@@ -215,9 +216,9 @@ When executing an authorized {httpMethod} call with previously given API path, b
   | subResourceId | xyz-456    |
 ```
 
-**Without body:**
+**Without body** (note: the unauthorized sentence says `the dynamic`, the authorized one `these dynamic`):
 ```gherkin
-When executing a {httpMethod} call with previously given API path and these dynamic 'URI Elements' replaced with the 'URI Values'
+When executing a {httpMethod} call with previously given API path and the dynamic 'URI Elements' replaced with the 'URI Values'
   | URI Elements  | URI Values |
   | resourceId    | abc-def-gh |
 
@@ -265,7 +266,7 @@ For multipart/form-data requests with optional file attachment.
 
 **Step 1 — store the file to attach (optional):**
 ```gherkin
-Given that the file {string} is stored as "FORM_FILE"
+Given that the file {string} is stored as {string}
 ```
 
 **Step 2 — execute the form-data request:**
@@ -277,7 +278,8 @@ When executing an authorized form-data POST call to {string} with the fields
   | text-field-key | text-field-value |
 ```
 
-The text fields are a key/value data table. The file stored as `FORM_FILE` is attached automatically if set.
+The fields are a data table: first column = field name, second column = value. A value that is the
+key of a stored file (here `FORM_FILE`) is sent as a file part; the key can be any name.
 
 Since 3.12.0 an empty value cell is sent as an empty form field (`| comment | |`). An empty field name fails the step.
 
@@ -287,6 +289,7 @@ Scenario: Upload a document with metadata (authorized)
   When executing an authorized form-data POST call to "/api/v1/documents" with the fields
     | description | Quarterly report |
     | category    | finance          |
+    | file        | FORM_FILE        |
   Then I ensure that the status code of the response is 201
 
 Scenario: Submit a form without a file attachment
@@ -295,6 +298,32 @@ Scenario: Submit a form without a file attachment
     | email   | jane@example.com  |
     | message | Hello!            |
   Then I ensure that the status code of the response is 200
+```
+
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/)
+
+
+---
+
+## URL-encoded POST
+
+For `application/x-www-form-urlencoded` requests. There is no authorized variant.
+
+```gherkin
+When executing a url-encoded POST call to {string} with the fields
+  | Key | Value |
+```
+
+The data table needs the header row `| Key | Value |`. Keys and values are looked up in `ScenarioContext`
+first. A row with an empty value is not sent.
+
+```gherkin
+Scenario: Post url-encoded fields
+  When executing a url-encoded POST call to "/api/v1/urlencoded" with the fields
+    | Key         | Value      |
+    | identifier  | MY-ID      |
+    | fileContext | MY-CONTEXT |
+  Then I ensure that the status code of the response is 201
 ```
 
 Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/form_data/)

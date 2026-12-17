@@ -2,6 +2,7 @@
 
 * [Set Base Path for URLs](#set-base-path-for-urls)
 * [Select the Target Service](#select-the-target-service)
+* [Select the REST Client](#select-the-rest-client)
 * [Set a URI Path for Later Execution](#set-a-uri-path-for-later-execution)
 * [Set a Body from JSON File for Later Execution](#set-a-body-from-json-file-for-later-execution)
 * [Set a Body Directly for Later Execution](#set-a-body-directly-for-later-execution)
@@ -49,7 +50,7 @@ Background:
 ```
 
 When the application runs more than one web server, the base path is part of the path that decides
-which one a call is routed to — see [Routing rules](Configuration#routing-rules).
+which one a call is routed to — see [Routing rules](Configuration-Services#routing-rules).
 
 
 ---
@@ -61,7 +62,7 @@ Given that the service {string} is used
 ```
 
 > Declare additional web servers under `cucumberTest.services` — see
-> [Multiple ports and services](Configuration#multiple-ports-and-services).
+> [Multiple ports and services](Configuration-Services#multiple-ports-and-services).
 
 Routes all following requests in the `Scenario` to the named web server, whatever the path looks
 like. Use `server` to switch back to the application. The selection is reset before every scenario.
@@ -90,6 +91,53 @@ The name is resolved from `ScenarioContext` first, so a context key holding the 
 as well. An unknown name fails the step immediately and lists the names that are available.
 
 Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/multi_port/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/multi_port/)
+
+
+---
+
+## Select the REST Client
+
+> **Added in 4.1.0.**
+
+```gherkin
+Given that the REST client {string} is used
+```
+
+> Declare the clients under `cucumbertest.clients` — see
+> [Multiple REST clients](Configuration-HTTP-Client#multiple-rest-clients).
+
+Sends all following requests in the `Scenario` with the named HTTP client, for example one with
+mutual TLS. The choice holds until the sentence is used again or the scenario ends.
+
+- The name is resolved from `ScenarioContext` first, so a context key holding the client name works.
+- `default` clears the choice, so the automatic rule applies again: the client of the target service,
+  else `cucumbertest.default-client`.
+- An unknown name fails the step and lists the known clients.
+- It is independent of [Select the Target Service](#select-the-target-service): the service decides
+  **where** a request goes, the client **how**.
+
+```gherkin
+Scenario: Switch to a named client in the middle of a scenario and back to the default client
+  When executing a GET call to "/api/v1/client"
+  Then I ensure that the response code is 200 and the body is equal to
+  """
+  {"client": "none"}
+  """
+  Given that the REST client "partner" is used
+  When executing a GET call to "/api/v1/client"
+  Then I ensure that the response code is 200 and the body is equal to
+  """
+  {"client": "partner"}
+  """
+  Given that the REST client "default" is used
+  When executing a GET call to "/api/v1/client"
+  Then I ensure that the response code is 200 and the body is equal to
+  """
+  {"client": "none"}
+  """
+```
+
+Examples: [bdd-cucumber-gherkin-lib/src/test/resources/features/rest_client/](https://github.com/Ragin-LundF/bbd-cucumber-gherkin-lib/tree/main/bdd-cucumber-gherkin-lib/src/test/resources/features/rest_client/)
 
 
 ---

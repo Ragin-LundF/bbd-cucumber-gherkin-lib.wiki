@@ -27,7 +27,7 @@ Check the [latest version on Maven Central](https://central.sonatype.com/artifac
 
 > **Spring Boot 4.2 or later is required (since 4.0.0).** The library brings its own REST client, so
 > no `@AutoConfigureTestRestTemplate` is needed. Upgrading from 3.x: see
-> [Installation — Upgrading from 3.x to 4.0.0](Installation#upgrading-from-3x-to-400).
+> [Upgrading from 3.x to 4.0.0](Upgrading#upgrading-from-3x-to-400).
 
 ## 2. Create a JUnit 5 runner
 
@@ -159,9 +159,10 @@ Feature: Resource lifecycle
 | Dynamic date generation | [Common — Dates](Steps-Common-Dates) |
 | Poll until a condition is met | [When — Polling](Steps-When-Polling) |
 | Custom JSON matchers | [JSON-Unit](JSON-Unit) |
-| Proxy and SSL configuration | [Configuration](Configuration) |
-| Apps with more than one port | [Multiple ports and services](Configuration#multiple-ports-and-services) |
+| Proxy, SSL and several REST clients | [Configuration — HTTP Client](Configuration-HTTP-Client) |
+| Apps with more than one port | [Multiple ports and services](Configuration-Services#multiple-ports-and-services) |
 | Console and report output | [Reporting](Reporting) |
+| Own sentences, own HTTP client | [Extending](Extending) |
 | Database (Liquibase, SQL, CSV) | [Common — Database](Steps-Common-Database) |
 | Security scan of the suite (DAST) | [Security Scan](Security-Scan) |
 | Security scan without Cucumber | [Security Scan without Cucumber](Security-Scan-Core) |
